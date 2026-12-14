@@ -9,6 +9,12 @@ if not exist ".venv\Scripts\python.exe" (
 set "STUDIO_PYTHON=%CD%\.venv\Scripts\python.exe"
 call npm.cmd ci --ignore-scripts --no-audit --no-fund || goto :fail
 call npm.cmd run build || goto :fail
+if exist "bin\curocx-network.exe" goto :start
+where cargo.exe >nul 2>nul || goto :fallback
+cargo build --locked --release && goto :start
+:fallback
+echo Rust engine unavailable. Using the Python fallback.
+:start
 call Start-Studio.cmd
 exit /b %errorlevel%
 :missing

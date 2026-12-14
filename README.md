@@ -1,6 +1,10 @@
 # CurocX VPN & Network
 
-**Version 1.0.0 · Windows · Turkish interface**
+[![Rust network engine](https://img.shields.io/badge/Rust-network_engine-b7410e?logo=rust)](rust/main.rs) **v1.1.0 · Windows x64 · Turkish interface**
+
+[Download Windows v1.1.0 with Rust](https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.1.0.zip) · [Windows v1.0.0](https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.0.0.zip) · [Original source release](https://github.com/curoc1/CurocX-VPN-Network/releases/tag/v1.0.0)
+
+Extract the full Windows download, install Python 3.11 x64 with the py launcher, then run **Setup-Windows.cmd** once online. Use **Start-Studio.cmd** afterwards. The Windows download includes the built interface. Version 1.1 also includes the compiled Rust engine. Neither Windows download needs Node.js or a Rust compiler.
 
 Which app opened a connection? Where might the remote server be? How much traffic is crossing the network adapter? CurocX brings those questions into one Windows workspace.
 
@@ -14,9 +18,25 @@ Which app opened a connection? Where might the remote server be? How much traffi
 2. Select an application, then **Canlı soketlere git** to inspect its local and remote endpoints. Use the protocol filter or export the filtered table as CSV.
 3. Open **Araçlar → Gecikme ölçümü** and start a loopback measurement. The chart shows response time, variation and missed replies. Loopback measures your own machine. The optional Astra target measures an external path.
 
-## Install on Windows
+## Rust network engine
 
-Use 64-bit Python 3.11 with the Python launcher, Node.js 22 and a WebGL-capable graphics adapter. Extract the entire project first. Run **Setup-Windows.cmd** once to create a virtual environment, install dependencies, build the interface and launch Studio. For subsequent launches use **Start-Studio.cmd**.
+The [Rust code](rust/) reads Windows interface counters and TCP/UDP tables, matches processes by PID and groups active connections by application and estimated location. The worker communicates with Studio through local pipes. It does not open a listening port. Python hosts the Qt modules and loopback API. React and Three.js render the dashboard.
+
+Look for **Rust · Yerel ölçüm** in the status bar. **Python · Yerel ölçüm** indicates that the compatibility sampler is active. Set `STUDIO_ENGINE=python` before launch to select it explicitly. Windows may expose additional virtual switches to the Rust sampler.
+
+### Run Rust independently
+
+From the repository root on Windows x64 with stable Rust, MSVC build tools and the Windows SDK installed, run the following commands. The CLI works without Python or Node.js. Geographic estimates require the restored ip-city dataset. Treat socket output as private.
+
+```powershell
+cargo test --locked
+cargo run --locked --release -- snapshot
+cargo run --locked --release -- sockets
+```
+
+## Build the desktop app from source
+
+Install the Rust prerequisites above for native monitoring. Use 64-bit Python 3.11 with the Python launcher, Node.js 22 and a WebGL-capable graphics adapter. Extract the entire project first. Run **Setup-Windows.cmd** once to create a virtual environment, install dependencies, build the interface and launch Studio. For subsequent launches use **Start-Studio.cmd**.
 
 For a manual setup, run the following in PowerShell from the project directory.
 
@@ -25,6 +45,7 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 npm.cmd ci --ignore-scripts
 npm.cmd run build
+cargo build --locked --release
 .\.venv\Scripts\python.exe studio_window.py
 ```
 
@@ -36,7 +57,8 @@ The build restores bundled globe models, textures and the local IP index from th
 
 | Component | Purpose |
 | --- | --- |
-| Python and psutil | Sample interface counters and associate TCP and UDP sockets with processes |
+| Rust and Windows IP Helper | Measure adapter throughput, enumerate sockets, group processes and locate destinations |
+| Python, Qt and psutil | Host desktop tools, serve the local API and provide fallback sampling |
 | React, TypeScript and Three.js | Render the dashboard, application details, traffic charts and globe |
 | Local DB-IP index | Estimate destination coordinates without uploading the socket list |
 | Satellite.js and a web worker | Compute time-dependent satellite positions from orbital elements |
@@ -64,6 +86,8 @@ The network layer queries IPWho.is or ipify for the public exit. These services 
 
 ```powershell
 npm.cmd test
+cargo test --locked --release
+.\.venv\Scripts\python.exe -B check_engine.py
 .\.venv\Scripts\python.exe -B -m unittest discover
 .\.venv\Scripts\python.exe -B studio_window.py --verify
 .\.venv\Scripts\python.exe -B check_window.py

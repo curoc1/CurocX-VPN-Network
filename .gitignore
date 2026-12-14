@@ -25,3 +25,7 @@ public/surfaces/
 public/models/*.glb
 public/data/active-gp.json
 *.jsonl
+
+/target/
+/bin/
+*.local.zip

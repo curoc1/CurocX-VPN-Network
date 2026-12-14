@@ -40,6 +40,59 @@ def counters():
     return {n: (s.bytes_recv,s.bytes_sent) for n,s in psutil.net_io_counters(pernic=True).items()}
 
 def monitor():
+    """Prefer the compiled Windows sampler. Preserve v1 when Rust is unavailable."""
+    global sample, country_details, rust_frame
+    base = ROOT.parent
+    exe = next((base / name for name in ("bin/curocx-network.exe", "target/release/curocx-network.exe")
+                if (base / name).is_file()), None)
+    if exe and os.getenv("STUDIO_ENGINE") != "python":
+        import subprocess
+        import queue
+        try:
+            proc = subprocess.Popen([str(exe), "pipe"], cwd=base,
+                                    stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                    creationflags=subprocess.CREATE_NO_WINDOW)
+            frames = queue.Queue()
+            def read_frames():
+                try:
+                    for raw in proc.stdout:
+                        frames.put(raw)
+                finally:
+                    frames.put(None)
+            threading.Thread(target=read_frames, daemon=True).start()
+            try:
+                while True:
+                    start = time.monotonic()
+                    proc.stdin.write(b"sample\n")
+                    proc.stdin.flush()
+                    raw = frames.get(timeout=10)
+                    if not raw:
+                        raise OSError("Sampler stopped")
+                    frame = json.loads(raw)
+                    current = frame["snapshot"]
+                    if current["engine"] != "rust" or not isinstance(frame["sockets"]["rows"], list):
+                        raise ValueError("Invalid sample")
+                    rust_frame = frame
+                    sample = current
+                    history.append(dict(at=current["at"], interfaces=current["interfaces"], apps=None))
+                    time.sleep(max(0, 1 - (time.monotonic() - start)))
+            finally:
+                rust_frame = None
+                sample = None
+                if proc.poll() is None:
+                    proc.kill()
+                proc.wait()
+                proc.stdout.close()
+                proc.stdin.close()
+        except (OSError, ValueError, KeyError, TypeError, queue.Empty):
+            import sys
+            if sys.stderr:
+                print("Rust sampler unavailable. Using Python counters.", file=sys.stderr)
+    monitor_python()
+
+rust_frame = None
+
+def monitor_python():
     global sample, country_details
     prev = counters()
     last = time.monotonic()
@@ -72,7 +125,7 @@ def monitor():
         except (psutil.Error,OSError):
             processes = None
         country_details = details if processes is not None else None
-        sample = dict(at=int(time.time()*1000), interfaces=rows, apps=processes, targets=summarize(targets) if processes is not None else None)
+        sample = dict(engine="python",at=int(time.time()*1000), interfaces=rows, apps=processes, targets=summarize(targets) if processes is not None else None)
         history.append(dict(at=sample["at"], interfaces=rows, apps=None))
 
 class StudioServer(ThreadingHTTPServer):
@@ -127,7 +180,11 @@ class Local(BaseHTTPRequestHandler):
             try:
                 from sockets_view import snapshot as sockets
                 from instruments import measure
-                val=sockets() if route=='/api/sockets' else measure(route.rsplit('/',1)[1])
+                if route=='/api/sockets':
+                    current = rust_frame
+                    val = current["sockets"] if current else sockets()
+                else:
+                    val = measure(route.rsplit('/',1)[1])
                 data=json.dumps(val,allow_nan=False).encode()
             except TimeoutError:
                 return self.send_error(429)
@@ -165,11 +222,15 @@ class Local(BaseHTTPRequestHandler):
                 return self.send_error(502)
             mime='application/json'
         elif re.fullmatch('/api/country/[A-Z]{2}',route):
-            snapshot=country_details
-            if snapshot is None: return self.send_error(503)
-            rows=snapshot.get(route[-2:],collections.Counter())
-            data=json.dumps([dict(ip=ip,app=app,port=port,count=count,point=destination(ip)[:2] if destination(ip) else None)
-                             for (ip,app,port),count in rows.most_common()]).encode()
+            current = rust_frame
+            if current:
+                data = json.dumps(current["countries"].get(route[-2:], [])).encode()
+            else:
+                snapshot=country_details
+                if snapshot is None: return self.send_error(503)
+                rows=snapshot.get(route[-2:],collections.Counter())
+                data=json.dumps([dict(ip=ip,app=app,port=port,count=count,point=destination(ip)[:2] if destination(ip) else None)
+                                 for (ip,app,port),count in rows.most_common()]).encode()
             mime='application/json'
         elif route == '/api/client':
             if self.headers.get("Sec-Fetch-Site")!="same-origin":
@@ -180,7 +241,7 @@ class Local(BaseHTTPRequestHandler):
             data=json.dumps(list(history)).encode()
             mime='application/json'
         elif route in ('/api/health','/api/snapshot'):
-            body = {"service":"Network Studio","mode":"local"} if route.endswith("health") else sample
+            body = {"service":"Network Studio","mode":"local","engine":("rust" if rust_frame else "python" if sample else "starting")} if route.endswith("health") else sample
             if not body: return self.send_error(503)
             data = json.dumps(body).encode()
             mime = 'application/json'

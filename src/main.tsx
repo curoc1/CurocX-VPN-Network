@@ -43,7 +43,7 @@ import './style.css'
 import './studio/Pages.css'
 import {ArrowLeft,Send,Trash2,FileText,CheckCircle2} from 'lucide-react'
 
-type Sample={targets?:Target[],at:number,interfaces:{name:string,rates:number[]}[],apps:[string,number][]|null}
+type Sample={engine?:'rust'|'python',targets?:Target[],at:number,interfaces:{name:string,rates:number[]}[],apps:[string,number][]|null}
 const nav=['Genel bakış','Uygulamalar','API testi','Hız kuralları','VPN ve sunucu','Araçlar']
 const icons=[Globe2,Activity,Terminal,SlidersHorizontal,Server,Blocks]
 const routes=['','uygulamalar','api','hiz-kurallari','vpn','','','','araclar','soketler','paketler','wifi','gecikme']
@@ -273,7 +273,7 @@ function App({end}:{end:()=>void}){
  <header className="top">
  <div className="brand"><img src="/curox-word.svg" alt="CUROX"/><span>Studio</span></div>
  <nav>{nav.map((v,i)=>{const Icon=icons[i];const target=i===5?8:i;const active=target===8?tab>=8:tab===i;return <button key={v} aria-current={active?'page':undefined} className={active?'on':''} onClick={()=>go(target)}><Icon size={17}/>{v}</button>})}</nav>
- <div className="health" data-live={!!live}><i/>{live?'Yerel ölçüm':'Bekleniyor'}<time>{new Date(now).toLocaleTimeString('tr-TR')}</time><ThemePicker/><button className="endStudio" title="Studio’yu kapat" aria-label="Studio’yu kapat" onClick={end}><Power size={15}/><span>Kapat</span></button></div>
+ <div className="health" data-live={!!live}><i/>{live ? (last.engine==='rust'?'Rust · Yerel ölçüm':last.engine==='python'?'Python · Yerel ölçüm':'Yerel ölçüm') : 'Bekleniyor'}<time>{new Date(now).toLocaleTimeString('tr-TR')}</time><ThemePicker/><button className="endStudio" title="Studio’yu kapat" aria-label="Studio’yu kapat" onClick={end}><Power size={15}/><span>Kapat</span></button></div>
  </header>
  <main>
  <div className="overview"><Rates samples={live?samples:[]} iface={name||''} onSelect={I} open={()=>go(5)}/></div>
