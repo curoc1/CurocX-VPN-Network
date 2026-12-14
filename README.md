@@ -1,8 +1,8 @@
 # CurocX VPN & Network
 
-**Rust standalone edition · 1.2.0 · Windows x64 · Turkish interface**
+**Rust standalone edition · 1.3.0 · Windows x64 · Turkish interface**
 
-[Download Windows x64](https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.2.0.zip) · [Rust source](rust/) · [Dashboard source](https://github.com/curoc1/CurocX-VPN-Network/tree/1016cc961c537d60416ef71ff48d878e78b28d78/src) · [Full Python/Qt desktop edition](https://github.com/curoc1/CurocX-VPN-Network/tree/desktop)
+[Download Windows x64](https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.3.0.zip) · [Rust source](rust/) · [Dashboard source](https://github.com/curoc1/CurocX-VPN-Network/tree/desktop/src) · [Full Python/Qt desktop edition](https://github.com/curoc1/CurocX-VPN-Network/tree/desktop)
 
 Watch network activity in a 3D globe, see which applications own open sockets and inspect the status of local VPN services. The Windows application runs a Rust server on an ephemeral loopback port and opens the dashboard in your default browser. It requires no Python, Node.js or administrator privileges for ordinary monitoring.
 
@@ -10,7 +10,15 @@ Watch network activity in a 3D globe, see which applications own open sockets an
 
 *The overview image uses sample data for privacy. It shows the original dashboard layout.*
 
-## Start on Windows
+## Windows 1.3
+
+Extract the entire Windows ZIP into a writable folder and run **Start-Studio.cmd**. Choose **1** for the Rust dashboard without installing Python. Choose **2** for all nine desktop tools. The first desktop launch downloads uv, Python 3.11 and pinned Windows packages. Allow time for the large Qt download. Reopen with **Tum-Araclar.cmd**. Option **3** reinstalls dependencies. If downloads fail, option **1** still works.
+
+**VPN ve sunucu → Bağlantım** reads the CurocX tunnel and exports a status report without addresses or keys. **Profil kontrolü** summarizes WireGuard fields locally and never executes configuration commands. It does not activate a profile. Desktop search uses **Ctrl+K**.
+
+The dashboard adds a two-target latency history with CSV, Wi-Fi channel counts, linked packet-header and byte selection, and Postman v2.1 template exchange. Templates omit scripts, authentication and parameter values. Check URLs before sharing. Capture inspection is local and limited to recognized headers.
+
+## Quick start
 
 1. Download the Windows package above and extract the entire folder to a writable location. Keep the assets folder next to the executable.
 2. Run **Start-Studio.cmd**. The first launch checks the data packs and extracts the offline IP index.
@@ -33,8 +41,8 @@ The `serve` command prints the local URL without opening a browser. Use `snapsho
 ## Components and limits
 
 - Rust implements the HTTP API, 15-minute counter history, TCP/UDP process mapping, offline IP lookup, fixed-target ICMP, Wi-Fi observations, globe data requests and read-only Windows service status. Wi-Fi data depends on Windows permissions.
-- The embedded dashboard uses React, TypeScript, Three.js and Satellite.js. The browser handles capture-file analysis, API requests and visualization. To rebuild dashboard.zip, follow the [dashboard build instructions](https://github.com/curoc1/CurocX-VPN-Network/tree/1016cc961c537d60416ef71ff48d878e78b28d78#source-layout). The [integration test](https://github.com/curoc1/CurocX-VPN-Network/blob/1016cc961c537d60416ef71ff48d878e78b28d78/check_standalone.py) exercises the built executable.
-- The Rust edition shows VPN status. SSH provisioning and nine Qt tools remain available in the [desktop download](https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.1.0.zip). Rate rules are drafts. No kernel driver or live packet capture is bundled.
+- The embedded dashboard uses React, TypeScript, Three.js and Satellite.js. The browser handles capture-file analysis, API requests and visualization. To rebuild dashboard.zip, follow the [dashboard build instructions](https://github.com/curoc1/CurocX-VPN-Network/tree/desktop#source-layout). The [integration test](https://github.com/curoc1/CurocX-VPN-Network/blob/desktop/check_standalone.py) exercises the built executable.
+- The Rust edition shows VPN status. SSH provisioning and nine Qt tools remain available in the [desktop download](https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.3.0.zip). Rate rules are drafts. No kernel driver or live packet capture is bundled.
 - Map positions are estimates. A 50 km circle is a scale reference. Satellite positions use orbital elements. Flight and ship coverage depends on the providers.
 
 ## Privacy and sources
