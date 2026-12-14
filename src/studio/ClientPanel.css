@@ -1,0 +1,14 @@
+.clientNav{display:flex;gap:clamp(14px,3vw,40px);margin-bottom:28px;border-bottom:1px solid var(--line);overflow:auto}
+.clientNav button{font-size:15px;white-space:nowrap;color:var(--dim);padding:0 0 15px;border-bottom:2px solid transparent}
+.clientNav button[aria-pressed=true]{color:var(--cyan);border-color:currentColor}
+.clientHub .cxActions{padding:10px 0}
+.clientHub .cxActions button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:17px 0;font-size:15px;color:#d4deed;border-bottom:1px solid var(--line)}
+.clientHub .cxActions button:hover,.clientHub .workCard a{color:var(--cyan)}
+.clientHub .workCard .cxFile{display:block;color:var(--cyan);margin-top:24px}
+.clientHub .cxFile input{display:block;width:100%;padding:10px;border-radius:8px}
+.clientHub .cxFile input::file-selector-button{border:none;background:var(--cyan);padding:9px 16px;border-radius:6px;cursor:pointer;margin-right:12px;color:#101424}
+.clientHub .workCard .cxWarn{color:#ffcb78}
+.clientHub .desktopInfo strong{font-size:16px;margin-top:8px}
+.clientHub .desktopInfo dl>div{padding:12px 0;font-size:14px}
+.clientHub .workCard button{padding:10px 14px;border:1px solid var(--line);border-radius:8px}
+.clientHub :focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}

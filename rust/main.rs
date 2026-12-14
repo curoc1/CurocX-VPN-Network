@@ -1,3 +1,4 @@
+mod setup;
 mod assets;
 mod diagnostics;
 mod feeds;
@@ -73,6 +74,9 @@ fn main() -> io::Result<()> {
     let mut rates = Rates::default();
     let mut geo = Geo::new(Path::new("ip-city"));
     match std::env::args().nth(1).as_deref() {
+        Some("desktop") => return setup::desktop(false,false),
+        Some("prepare") => return setup::desktop(true,false),
+        Some("repair") => return setup::desktop(false,true),
         Some("serve") => return server::run(false),
         Some("open") => return server::run(true),
         Some("pipe") => {
@@ -91,7 +95,7 @@ fn main() -> io::Result<()> {
             let frame = sample(&mut rates, &mut geo)?;
             serde_json::to_writer_pretty(&mut out, &frame["snapshot"])?;
         }
-        _ => return Err(io::Error::other("Usage: curocx-network [snapshot|sockets|pipe|serve|open]")),
+        _ => return Err(io::Error::other("Usage: curocx-network [snapshot|sockets|pipe|serve|open|desktop|prepare|repair]")),
     }
     out.flush()
 }

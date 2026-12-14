@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { Activity, ChevronLeft, ChevronRight, FileUp, Network, X } from 'lucide-react'
 import { captureLimit, parseCapture, type Capture, type Packet } from './captureFile'
+import PacketInspector from './PacketInspector'
 import './PacketView.css'
 
 const digits = new Intl.NumberFormat('tr-TR')
@@ -46,7 +47,7 @@ function summarize(rows: Packet[]) {
 
 export default function PacketView() {
   const request = useRef(0)
-  const [capture, setCapture] = useState<Capture | null>(null)
+  const [capture, setCapture] = useState<(Capture & { id: number }) | null>(null)
   const [fileName, setFileName] = useState('')
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(false)
@@ -64,7 +65,8 @@ export default function PacketView() {
       && (!port || packet.sourcePort === Number(port) || packet.destinationPort === Number(port)),
     )
   }, [capture, protocol, address, port])
-  const focus = filtered.find(packet => packet.index === selected) ?? filtered[page * pageSize]
+  const focus = (selected === null ? undefined : filtered.find(packet => packet.index === selected)) ?? filtered[page * pageSize]
+  const inspection = useMemo(() => focus ? capture?.inspect(focus.index) : null, [capture, focus])
   const timed = Number.isFinite(summary.first)
   const range = timed ? Math.max(summary.last - summary.first, .001) : 0
   const bins = useMemo(() => {
@@ -90,7 +92,7 @@ export default function PacketView() {
     setLoading(true)
     try {
       const bytes = await file.arrayBuffer()
-      if (current === request.current) setCapture(parseCapture(bytes))
+      if (current === request.current) setCapture({ ...parseCapture(bytes), id: current })
     } catch (error) {
       if (current === request.current) setMessage(error instanceof Error ? error.message : 'Dosya okunamadı.')
     } finally {
@@ -136,6 +138,12 @@ export default function PacketView() {
           <span>{digits.format(capture.packets.length)} paket</span>
           <span>{countBytes(summary.total)}</span>
           {capture.limited && <span>İlk 50.000 paket</span>}
+          <button type="button" className="packet-view-close" onClick={() => {
+            request.current++
+            setCapture(null)
+            setFileName('')
+            resetFilters()
+          }}><X size={14} /> Kaydı kapat</button>
         </div>
         <div className="packet-view-summary">
           <div className="packet-view-card">
@@ -207,6 +215,7 @@ export default function PacketView() {
             </dl> : <p>İncelenecek paket yok.</p>}
           </div>
         </div>
+        {inspection && focus && <PacketInspector key={capture.id + ':' + focus.index} inspection={inspection} />}
       </>}
     </section>
   )

@@ -1,10 +1,16 @@
 # CurocX VPN & Network
 
-[![Rust network engine](https://img.shields.io/badge/Rust-network_engine-b7410e?logo=rust)](rust/main.rs) **v1.1.0 · Windows x64 · Turkish interface**
+[![Rust network engine](https://img.shields.io/badge/Rust-network_engine-b7410e?logo=rust)](rust/main.rs) **v1.3.0 · Windows x64 · Turkish interface**
 
-[Download Windows v1.1.0 with Rust](https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.1.0.zip) · [Windows v1.0.0](https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.0.0.zip) · [Original source release](https://github.com/curoc1/CurocX-VPN-Network/releases/tag/v1.0.0)
+[Download Windows v1.3.0 with Rust](https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.3.0.zip) · [Windows v1.0.0](https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.0.0.zip) · [Original source release](https://github.com/curoc1/CurocX-VPN-Network/releases/tag/v1.0.0)
 
-Extract the full Windows download, install Python 3.11 x64 with the py launcher, then run **Setup-Windows.cmd** once online. Use **Start-Studio.cmd** afterwards. The Windows download includes the built interface. Version 1.1 also includes the compiled Rust engine. Neither Windows download needs Node.js or a Rust compiler.
+## Windows 1.3
+
+Extract the entire Windows ZIP into a writable folder and run **Start-Studio.cmd**. Choose **1** for the Rust dashboard without installing Python. Choose **2** for all nine desktop tools. The first desktop launch downloads uv, Python 3.11 and pinned Windows packages. Allow time for the large Qt download. Reopen with **Tum-Araclar.cmd**. Option **3** reinstalls dependencies. If downloads fail, option **1** still works.
+
+**VPN ve sunucu → Bağlantım** reads the CurocX tunnel and exports a status report without addresses or keys. **Profil kontrolü** summarizes WireGuard fields locally and never executes configuration commands. It does not activate a profile. Desktop search uses **Ctrl+K**.
+
+The dashboard adds a two-target latency history with CSV, Wi-Fi channel counts, linked packet-header and byte selection, and Postman v2.1 template exchange. Templates omit scripts, authentication and parameter values. Check URLs before sharing. Capture inspection is local and limited to recognized headers.
 
 Which app opened a connection? Where might the remote server be? How much traffic is crossing the network adapter? CurocX brings those questions into one Windows workspace.
 

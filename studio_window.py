@@ -2,7 +2,7 @@
 import importlib,sys,threading
 from PySide6.QtCore import Qt,QUrl,QTimer
 from PySide6.QtWidgets import (QApplication,QMainWindow,QWidget,QHBoxLayout,QVBoxLayout,
-    QPushButton,QStackedWidget,QLabel,QScrollArea,QMessageBox)
+    QPushButton,QStackedWidget,QLabel,QScrollArea,QMessageBox,QLineEdit)
 from PySide6.QtWebEngineWidgets import QWebEngineView
 from PySide6.QtWebEngineCore import QWebEnginePage,QWebEngineProfile
 
@@ -51,9 +51,11 @@ class Workspace(QMainWindow):
         row.setSpacing(0)
         rail=QWidget()
         rail.setObjectName('rail')
-        rail.setFixedWidth(174)
+        rail.setFixedWidth(204)
         rail.setStyleSheet("""
         #rail{background:#090f1d;border-right:1px solid #222f46}
+        #rail QLineEdit{color:#ebf3ff;background:#111b2b;border:1px solid #293852;border-radius:6px;padding:8px}
+        #rail QLineEdit:focus{border-color:#68f2ed}
         #rail QLabel{font:600 11px 'Segoe UI';color:#90a4bf;padding:16px 9px 5px}
         #rail QPushButton{text-align:left;padding:11px 12px;font:14px 'Segoe UI';color:#c8d6ea;border:1px solid transparent;border-radius:8px}
         #rail QPushButton:hover{background:#182338}
@@ -64,14 +66,43 @@ class Workspace(QMainWindow):
         left.setSpacing(3)
         self.stack=QStackedWidget()
         row.addWidget(self.stack,1)
+        self.search=QLineEdit()
+        self.search.setPlaceholderText('Araç bul   Ctrl+K')
+        self.search.setClearButtonEnabled(True)
+        self.search.setAccessibleName('Araç bul')
+        left.addWidget(self.search)
+        from PySide6.QtGui import QShortcut
+        QShortcut('Ctrl+K',self,activated=self.search.setFocus)
+        names=dict(pulse='Trafiği izle',sockets='Açık bağlantılar',packet='Paket incele',rates='Hız kuralları',
+                   wifi='Wi-Fi ağları',latency='Gecikme ölç',api='API testi',tunnel='VPN profilleri',shell='Terminal')
+        self.groups={}
         for key,label in dict(home='Genel bakış',**TOOLS).items():
             if key in ['home','pulse','wifi','api']:
-                left.addWidget(QLabel({'home':'C U R O C X','pulse':'TRAFİK','wifi':'BAĞLANTI','api':'ARAÇLAR'}[key]))
-            button=QPushButton(label)
+                group=QLabel({'home':'C U R O C X','pulse':'TRAFİK','wifi':'BAĞLANTI','api':'ARAÇLAR'}[key])
+                left.addWidget(group)
+            self.groups[key]=group
+            button=QPushButton(names.get(key,label))
+            button.setToolTip(label)
             button.setCheckable(True)
             button.clicked.connect(lambda _,k=key:self.activate(k))
             self.buttons[key]=button
             left.addWidget(button)
+        def matches(query):
+            import unicodedata
+            def norm(v):
+                return ''.join(c for c in unicodedata.normalize('NFD',v.lower().replace('ı','i')) if not unicodedata.combining(c))
+            shown=set()
+            for k,b in self.buttons.items():
+                found=norm(query.strip()) in norm(b.text()+' '+b.toolTip())
+                b.setVisible(found)
+                if found:shown.add(self.groups[k])
+            for g in self.groups.values():g.setVisible(g in shown)
+            empty.setVisible(not shown)
+        empty=QLabel('Araç bulunamadı')
+        empty.hide()
+        left.addWidget(empty)
+        self.search.textChanged.connect(matches)
+        self.search.returnPressed.connect(lambda:next((b.click() for b in self.buttons.values() if not b.isHidden()),None))
         left.addStretch()
         close=QPushButton('Modülü kapat')
         close.clicked.connect(self.release)

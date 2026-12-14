@@ -1,27 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Braces, Code2, Folder, Plus, Save, Send, Square, X } from 'lucide-react';
+import { Braces, Code2, Download, Folder, Plus, Save, Send, Square, Upload, X } from 'lucide-react';
+import { emptyDraft, exportPostman, importPostman, postmanLimit, sanitizeDraft, sensitiveName, verbs } from './postmanCollection';
+import type { Draft, Field } from './postmanCollection';
 import './ApiDesk.css';
 
-type Field = { name: string; value: string };
-type Draft = {
-  protocol: 'HTTP' | 'GraphQL'; method: string; url: string; name: string;
-  params: Field[]; headers: Field[]; bodyMode: 'none' | 'json' | 'text';
-  body: string; query: string; variables: string;
-};
 type Saved = { id: number; draft: Draft };
 type Collection = { id: number; name: string; requests: Saved[] };
 type Reply = {
   status: number; statusText: string; ms: number; body: string; bytes: number;
   truncated: boolean; headers: [string, string][];
 };
-const verbs = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'];
 const responseLimit = 1024 * 1024;
 const requestTimeout = 30_000;
-const sensitiveName = /authorization|cookie|secret|password|token|api[-_]?key/i;
-const emptyDraft = (): Draft => ({
-  protocol: 'HTTP', method: 'GET', url: '', name: '', params: [], headers: [],
-  bodyMode: 'none', body: '', query: '', variables: '',
-});
 let nextId = 1;
 // Saved requests live only in this page's memory, including across module navigation.
 let sessionCollections: Collection[] = [];
@@ -35,6 +25,7 @@ function parseJson(value: string, label: string) {
 }
 
 function buildRequest(draft: Draft): Request {
+  if (/\{\{|%7b%7b/i.test(draft.url)) throw new Error('Adresteki değişkenleri gerçek değerleriyle değiştirin.');
   let destination: URL;
   try {
     destination = new URL(draft.url.trim());
@@ -150,9 +141,14 @@ export default function ApiDesk() {
   const [result, setResult] = useState<Reply | null>(null);
   const [error, setError] = useState('');
   const [saveMessage, setSaveMessage] = useState('');
+  const [collectionMessage, setCollectionMessage] = useState('');
+  const [collectionError, setCollectionError] = useState('');
+  const [importing, setImporting] = useState(false);
   const [busy, setBusy] = useState(false);
   const active = useRef<AbortController | null>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
   const collection = collections.find(({ id }) => id === collectionId);
+  const position = collection?.requests.findIndex(({ id }) => id === savedId) ?? -1;
   const bodyAllowed = draft.protocol === 'GraphQL' || (draft.method !== 'GET' && draft.method !== 'HEAD');
 
   useEffect(() => () => {
@@ -184,13 +180,56 @@ export default function ApiDesk() {
 
   function save() {
     if (!collection || !draft.url.trim()) return;
+    let template: Draft;
+    try { template = sanitizeDraft(draft); } catch {
+      setSaveMessage('Kaydetmek için geçerli bir HTTP veya HTTPS adresi girin.');
+      return;
+    }
     const id = savedId ?? nextId++;
-    const saved = { id, draft: { ...draft, name: draft.name.trim() || (draft.protocol === 'GraphQL' ? 'GraphQL isteği' : `${draft.method} isteği`) } };
+    const saved = { id, draft: template };
     store(collections.map((group) => group.id === collection.id
       ? { ...group, requests: savedId === null ? [...group.requests, saved] : group.requests.map((request) => request.id === id ? saved : request) }
       : group));
     setSavedId(id);
-    setSaveMessage('Koleksiyona kaydedildi.');
+    setSaveMessage('İstek şablonu koleksiyona kaydedildi.');
+  }
+
+  async function importCollection(file: File) {
+    setCollectionError('');
+    setCollectionMessage('');
+    if (file.size > postmanLimit) {
+      setCollectionError('Koleksiyon dosyası en fazla 2 MiB olabilir.');
+      return;
+    }
+    setImporting(true);
+    try {
+      const imported = importPostman(await file.text());
+      const id = nextId++;
+      const requests = imported.drafts.map((draft) => ({ id: nextId++, draft }));
+      store([...sessionCollections, { id, name: imported.name, requests }]);
+      setCollectionId(id);
+      setSavedId(null);
+      setCollectionMessage(`${requests.length} istek eklendi.${imported.skipped ? ` ${imported.skipped} istek atlandı.` : ''}`);
+    } catch (issue) {
+      setCollectionError(issue instanceof Error ? issue.message : 'Koleksiyon okunamadı.');
+    } finally {
+      setImporting(false);
+    }
+  }
+
+  function downloadCollection() {
+    if (!collection) return;
+    setCollectionError('');
+    const data = exportPostman(collection.name, collection.requests.map(({ draft }) => draft));
+    const url = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${collection.name.replace(/[^\p{L}\p{N}\s_-]/gu, '-').trim() || 'api'}.postman_collection.json`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setCollectionMessage('Postman v2.1 şablonu indirildi.');
   }
 
   function openRequest(group: Collection, request: Saved) {
@@ -265,7 +304,20 @@ export default function ApiDesk() {
           <input aria-label="Koleksiyon adı" placeholder="Koleksiyon adı" value={newCollection} onChange={(event) => setNewCollection(event.target.value)} />
           <button className="api-desk__icon" aria-label="Koleksiyon oluştur" type="submit" disabled={!newCollection.trim()}><Plus size={16} /></button>
         </form>
-        <p>Bu oturumda saklanır.</p>
+        <div className="api-desk__collection-tools">
+          <input ref={fileInput} type="file" accept=".json,application/json" hidden onChange={(event) => {
+            const file = event.currentTarget.files?.[0];
+            event.currentTarget.value = '';
+            if (file) void importCollection(file);
+          }} />
+          <button type="button" className="api-desk__small" aria-label="Postman koleksiyonu içe aktar"
+            disabled={importing} onClick={() => fileInput.current?.click()}><Upload size={14} /> İçe aktar</button>
+          <button type="button" className="api-desk__small" aria-label="Postman koleksiyonu dışa aktar"
+            disabled={!collection} onClick={downloadCollection}><Download size={14} /> Dışa aktar</button>
+        </div>
+        <p>Şablonlar bu oturumda kalır. Kayıt ve aktarım sırasında istek değerleri temizlenir.</p>
+        {collectionError && <p className="api-desk__error" role="alert">{collectionError}</p>}
+        {collectionMessage && <p className="api-desk__save-message" role="status">{collectionMessage}</p>}
         <div className="api-desk__list">
           {collections.map((group) => (
             <div className="api-desk__group" key={group.id}>
@@ -301,6 +353,13 @@ export default function ApiDesk() {
         </div>
 
         <div className="api-desk__card">
+          {collection && position >= 0 && collection.requests.length > 1 && <div className="api-desk__collection-step" role="group" aria-label="Koleksiyon sırası">
+            <span>{position + 1} / {collection.requests.length}</span>
+            <button type="button" className="api-desk__small" disabled={busy || position === 0}
+              onClick={() => openRequest(collection, collection.requests[position - 1])}>Önceki</button>
+            <button type="button" className="api-desk__small" disabled={busy || position === collection.requests.length - 1}
+              onClick={() => openRequest(collection, collection.requests[position + 1])}>Sıradaki</button>
+          </div>}
           <div className="api-desk__metadata">
             <input aria-label="İstek adı" placeholder="İstek adı" autoComplete="off" className="api-desk__request-name" value={draft.name}
               onChange={(event) => update({ name: event.target.value })} />

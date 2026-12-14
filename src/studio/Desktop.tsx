@@ -40,11 +40,23 @@ export function DesktopStatus(){
   const t=setInterval(refresh,10000)
   return ()=>{clearInterval(t);c.abort()}
  },[])
+ function report(){
+  if(!info)return
+  const safe=(s:string)=>['running','missing','stopped'].includes(s)?s:'unknown'
+  const data={version:'1.3.0',adapter:info.adapter===true,tunnel:safe(info.tunnel),controller:safe(info.controller),observer:safe(info.observer),handshakeSeconds:typeof info.handshake==='number'?info.handshake:null}
+  const link=document.createElement('a')
+  link.download='CurocX-durum.json'
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+ }
  const active=info?.adapter&&info.tunnel==='running'
  const recent=active&&info.handshake!==null&&info.handshake<180
- return <details className="desktopInfo">
+ return <details open className="desktopInfo">
  <summary><Monitor size={19}/><span>CurocX VPN Client<strong>{!info?(info===null?'Durum alınamadı':'Kontrol ediliyor…'):recent?'WireGuard · Yakın zamanda yanıt aldı':active?'Tünel açık · Yanıt doğrulanmadı':!info.adapter&&['stopped','missing'].includes(info.tunnel)?'WireGuard tüneli kapalı':'Tünel durumu belirsiz'}</strong></span><ChevronDown size={16}/></summary>
  {info&&<dl>{[['WireGuard hizmeti',label(info.tunnel)],['Tünel adaptörü',info.adapter?'Açık':'Kapalı'],['Son el sıkışma',info.handshake===null?'Bilinmiyor':info.handshake+' sn önce'],['CurocX hizmeti',label(info.controller)],['FlowObserver',label(info.observer)]].map(([term,value])=><div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl>}
- <p>Bu bilgisayarın durumu 10 saniyede bir yenilenir. Sunucu kurulumu mevcut bağlantıyı değiştirmez.</p>
+ <p>Yalnızca CurocXLinuxTunnel izlenir. Durum 10 saniyede bir yenilenir.</p>
+ {info&&<><p>{recent?'Yakın zamanda yanıt geldi. Hangi uygulamaların bu tüneli kullandığı ayrıca kontrol edilmeli.':active?'Yakın zamanda yanıt doğrulanamadı. Tünel açık olsa bile trafik geçmeyebilir.':'Bu tüneli kullanıyorsan CurocX Linux VPN Client içinden bağlantıyı kontrol et.'}</p>
+ <button onClick={report}>Durum raporunu indir</button><p>Raporda IP adresi, profil adı veya anahtar bulunmaz.</p></>}
  </details>
 }
