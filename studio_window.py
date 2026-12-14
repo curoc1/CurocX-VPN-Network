@@ -1,5 +1,7 @@
 """Native Studio workspace. No web-to-command bridge or automatic driver startup."""
 import importlib,sys,threading
+from pathlib import Path
+from PySide6.QtSvgWidgets import QSvgWidget
 from PySide6.QtCore import Qt,QUrl,QTimer
 from PySide6.QtWidgets import (QApplication,QMainWindow,QWidget,QHBoxLayout,QVBoxLayout,
     QPushButton,QStackedWidget,QLabel,QScrollArea,QMessageBox,QLineEdit)
@@ -66,6 +68,11 @@ class Workspace(QMainWindow):
         left.setSpacing(3)
         self.stack=QStackedWidget()
         row.addWidget(self.stack,1)
+        logo=QSvgWidget(str(Path(__file__).parent/'public'/'brand'/'ember.svg'))
+        logo.setFixedSize(160,30)
+        logo.setAccessibleName('CurocX')
+        left.addWidget(logo,0,Qt.AlignHCenter)
+        left.addSpacing(10)
         self.search=QLineEdit()
         self.search.setPlaceholderText('Araç bul   Ctrl+K')
         self.search.setClearButtonEnabled(True)
@@ -78,7 +85,7 @@ class Workspace(QMainWindow):
         self.groups={}
         for key,label in dict(home='Genel bakış',**TOOLS).items():
             if key in ['home','pulse','wifi','api']:
-                group=QLabel({'home':'C U R O C X','pulse':'TRAFİK','wifi':'BAĞLANTI','api':'ARAÇLAR'}[key])
+                group=QLabel({'home':'NETWORK STUDIO','pulse':'TRAFİK','wifi':'BAĞLANTI','api':'ARAÇLAR'}[key])
                 left.addWidget(group)
             self.groups[key]=group
             button=QPushButton(names.get(key,label))

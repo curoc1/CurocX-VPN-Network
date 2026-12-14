@@ -1,7 +1,7 @@
 import RuleDesk from './studio/RuleDesk'
 import {CountryCard,Highlight,codeOf,idOf,nameOf} from './studio/CountryCard'
 import {ClientPanel} from './studio/ClientPanel'
-import {ThemePicker} from './studio/Desktop'
+import {ThemePicker,Wordmark} from './studio/Desktop'
 import {Setup,useSetup} from './studio/Setup'
 import {useWorldTraffic,mergeReports} from './lib/worldTraffic'
 import {StudioSession} from './studio/Identity'
@@ -273,7 +273,7 @@ function App({end}:{end:()=>void}){
  }
  return <div className={'shell'+(page?' onPage':'')+(wide&&!page?' wide':'')+(labels?' labels':'')}>
  <header className="top">
- <div className="brand"><img src="/curox-word.svg" alt="CUROX"/><span>Studio</span></div>
+ <div className="brand"><Wordmark/><span>Studio</span></div>
  <nav>{nav.map((v,i)=>{const Icon=icons[i];const target=i===5?8:i;const active=target===8?tab>=8:tab===i;return <button key={v} aria-current={active?'page':undefined} className={active?'on':''} onClick={()=>go(target)}><Icon size={17}/>{v}</button>})}</nav>
  <div className="health" data-live={!!live}><i/>{live ? (last.engine==='rust'?'Rust · Yerel ölçüm':last.engine==='python'?'Python · Yerel ölçüm':'Yerel ölçüm') : 'Bekleniyor'}<time>{new Date(now).toLocaleTimeString('tr-TR')}</time><ThemePicker/><button className="endStudio" title="Studio’yu kapat" aria-label="Studio’yu kapat" onClick={end}><Power size={15}/><span>Kapat</span></button></div>
  </header>

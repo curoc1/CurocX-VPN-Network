@@ -7,6 +7,7 @@ type Kind=keyof typeof kinds
 type Rule={id:number,target:string,profile:string,direction:keyof typeof dirs,kind:Kind,value:number,allow:boolean,notify_at:number,path:string}
 const empty:Rule={id:0,target:'',profile:'Günlük',direction:'In',kind:'Limit',value:1250,allow:false,notify_at:80,path:''}
 let drafts:Rule[]=[]
+let previous:Rule[][]=[],next:Rule[][]=[]
 function caption(r:Rule){
  return r.kind==='Limit'?r.value/125+' Mbps':r.kind==='Quota'?r.value+' MB · %'+r.notify_at:r.kind==='Priority'?levels[r.value]:r.allow?'İzin ver':'Engelle'
 }
@@ -19,7 +20,12 @@ function transfer(rows:Rule[]){
 }
 export default function RuleDesk({initial,apps}:{initial:string,apps:[string,number][]|null}){
  const [rows,set]=useState(drafts),[r,edit]=useState({...empty,target:initial}),[error,fail]=useState('')
- function update(items:Rule[]){drafts=items;set(items);fail('');edit({...empty,target:r.target,profile:r.profile})}
+ function update(items:Rule[]){
+  previous=[...previous.slice(-19),drafts]
+  next=[]
+  restore(items)
+ }
+ function restore(items:Rule[]){drafts=items;set(items);fail('');edit({...empty,target:r.target,profile:r.profile})}
  const numeric=r.kind==='Limit'||r.kind==='Quota'
  function valid(row:Rule){
   return row&&Object.hasOwn(kinds,row.kind)&&Object.hasOwn(dirs,row.direction)&&typeof row.target==='string'&&row.target.trim()&&row.target.length<=260&&typeof row.profile==='string'&&row.profile.trim()&&row.profile.length<=80&&Number.isSafeInteger(row.value)&&row.value>=(row.kind==='Limit'||row.kind==='Quota'?1:0)&&(row.kind!=='Priority'||row.value<4)&&typeof row.allow==='boolean'&&Number.isInteger(row.notify_at)&&row.notify_at>=1&&row.notify_at<=100
@@ -44,6 +50,10 @@ export default function RuleDesk({initial,apps}:{initial:string,apps:[string,num
  <button className="action" disabled={!valid(r)} onClick={()=>update([...rows.filter(x=>x.id!==r.id),{...r,id:r.id||Date.now()}])}>{r.id?'Taslağı güncelle':'Taslağa ekle'}</button>
  {r.id>0&&<button onClick={()=>edit({...empty,target:r.target})}>Yeni kural</button>}</section>
  <section className="workCard"><h2><FileText/>Taslaklar <span>{rows.length} kural</span></h2>
+ <div className="ruleRow">
+ <button disabled={!previous.length} onClick={()=>{next.push(drafts);restore(previous.pop()!)}}>Geri al</button>
+ <button disabled={!next.length} onClick={()=>{previous.push(drafts);restore(next.pop()!)}}>Yinele</button>
+ </div>
  {!rows.length&&<p>Bir uygulama seç veya Ağ Merceği dosyasından kuralları al.</p>}
  {rows.map(x=><div className="ruleRow" key={x.id}><button onClick={()=>edit(x)}>{x.target} · {x.profile} · {dirs[x.direction]}<b>{caption(x)}</b></button><button onClick={()=>update(rows.filter(y=>y.id!==x.id))}><Trash2 size={15}/>Kaldır</button></div>)}
  <label>Ağ Merceği · JSON içe aktar<input type="file" accept=".json" onChange={e=>{const f=e.target.files?.[0];if(f)void read(f);e.target.value=''}}/></label>

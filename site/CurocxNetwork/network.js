@@ -16,3 +16,23 @@ zoom.onclick = event => {
   dialog.showModal()
 }
 dialog.onclick = event => {if(event.target.tagName!=='IMG') dialog.close()}
+
+const swatches=document.querySelectorAll('[data-color]')
+const download=document.querySelector('#svgDownload')
+function applyLogo(button){
+ for(const el of swatches) el.setAttribute('aria-pressed',String(el===button))
+ const color=button.dataset.color
+ const url='brand/'+color+'.svg'
+ for(const img of document.querySelectorAll('.word')) img.src=url
+ download.href=url
+ download.download='CurocX-'+color+'.svg'
+ download.querySelector('span').textContent=button.getAttribute('aria-label')+' SVG indir'
+}
+for(const button of swatches) button.onclick=()=>{
+ applyLogo(button)
+ try {localStorage.setItem('curocx.network.logo',button.dataset.color)} catch {}
+}
+try {
+ const selected=Array.from(swatches).find(b=>b.dataset.color===localStorage.getItem('curocx.network.logo'))
+ if(selected)applyLogo(selected)
+} catch {}

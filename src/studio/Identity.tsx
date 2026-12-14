@@ -1,3 +1,4 @@
+import {Wordmark} from './Desktop'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import './Identity.css';
@@ -184,7 +185,7 @@ function Identity({
   return (
     <section ref={section} className={`identity ${phase}`} aria-label="CurocX Studio">
       <div className="signature" ref={mark}>
-        <img src="/curox-word.svg" alt="CUROX" />
+        <Wordmark/>
         {phase !== 'off' && <canvas ref={canvas} width={frameWidth} height={frameHeight} aria-hidden="true" />}
         <div className="studioLine">NETWORK STUDIO</div>
       </div>

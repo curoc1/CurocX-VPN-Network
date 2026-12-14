@@ -81,3 +81,18 @@ section[id]{padding:48px 0}figure{margin:26px 0 34px}figcaption span{display:non
 footer{flex-wrap:wrap;gap:18px}footer .brand{width:100%}li{padding-left:36px}
 }
 @media(max-width:380px){.actions a:last-child{display:none}.brand span,.brand i{display:none}}
+
+.brand .word{width:clamp(112px,11vw,148px);height:auto}
+.brandStudio{display:grid;justify-items:center;gap:26px}
+.brandStudio img{max-width:95%;height:auto}
+.brandStudio .textLink{margin:0}
+.colors{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.colors button{width:36px;height:36px;border-radius:50%;border:5px solid #050709;background:var(--swatch);outline:1px solid transparent}
+.colors button:is([aria-pressed=true],:focus-visible){outline-color:white;outline-offset:1px}
+.colors button:hover{outline-color:#ffffff80}
+[data-color=ember]{--swatch:#ff7900}
+[data-color=ice]{--swatch:#499cff}
+[data-color=iris]{--swatch:#b183ff}
+[data-color=orbit]{--swatch:#45dfed}
+[data-color=lagoon]{--swatch:#48e4ae}
+[data-color=mono]{--swatch:#fff}

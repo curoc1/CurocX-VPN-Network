@@ -1,3 +1,4 @@
+import {inventoryCsv} from './inventoryCsv'
 import {useEffect,useState} from 'react'
 import './Observer.css'
 
@@ -25,7 +26,7 @@ export function Observer(){
    }catch{if(!controller.signal.aborted)fail(true)}
    if(!paused&&!controller.signal.aborted)timer=window.setTimeout(read,5000)
   }
-  read()
+  if(!paused||revision>0)read()
   return ()=>{controller.abort();clearTimeout(timer)}
  },[paused,revision])
  const processes=data?.processes||[],sockets=data?.rows||[]
@@ -42,13 +43,20 @@ export function Observer(){
  tab===4?(data?.services||[]).map(([name,value])=>[name,states[value]||'Bilinmiyor']):
  (data?.adapters||[]).map(a=>[a.name,a.model||'—',a.up?'Açık':'Kapalı',a.up&&a.speed?a.speed+' Mbps':'—',a.mtu])
  const found=rows.filter(row=>row.join(' ').toLowerCase().includes(filter.trim().toLowerCase()))
+ function download(){
+  const link=document.createElement('a')
+  link.download='CurocX-'+captions[tab]+'.csv'
+  link.href=URL.createObjectURL(new Blob([inventoryCsv(fields[tab],found)],{type:'text/csv;charset=utf-8'}))
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+ }
  return <section className="observer">
  <div className="obsTools"><span role="status">{error?'Okuma başarısız. '+(data?'Son kayıt gösteriliyor.':'Tekrar dene.'):!data?'Okunuyor…':(paused?'Duraklatıldı':'5 saniyede bir yenilenir')+' · '+new Date(data.at).toLocaleTimeString('tr-TR')}</span>
- <button onClick={()=>pause(!paused)}>{paused?'İzlemeyi sürdür':'Duraklat'}</button>
+ <button onClick={()=>{refresh(0);pause(!paused)}}>{paused?'İzlemeyi sürdür':'Duraklat'}</button>
  <button onClick={()=>refresh(revision+1)}>Yenile</button></div>
  <div className="obsTabs">{captions.map((c,i)=><button key={c} aria-pressed={tab===i} onClick={()=>{choose(i);search('')}}>{c}</button>)}</div>
  <p>{['Windows işlemlerinin açık TCP ve UDP kayıtları. Sayılar veri miktarını göstermez.','Aynı örnekte bulunan üst ve alt işlemler, işlem kimliğine göre eşleştirilir.','Dinleyen portlar ve TCP bağlantılarının durumu.','UDP uç noktaları bağlantı kurulmadan da açık olabilir.','Yalnızca ilgili hizmet ve sürücü kayıtları sorgulanır. Çalışan hizmet tek başına VPN bağlantısını doğrulamaz.','Hat hızı bağdaştırıcının bildirdiği değerdir. Anlık trafik için genel bakışı aç.'][tab]}</p>
- <div className="obsTools"><input type="search" value={filter} placeholder="Bu listede ara" aria-label="Bu listede ara" onChange={e=>search(e.target.value)}/><span>{found.length} / {rows.length} kayıt</span></div>
+ <div className="obsTools"><input type="search" value={filter} placeholder="Bu listede ara" aria-label="Bu listede ara" onChange={e=>search(e.target.value)}/><span>{found.length} / {rows.length} kayıt</span><button disabled={!found.length} onClick={download}>Görünenleri indir (.csv)</button></div>
  <div className="obsScroll"><table><thead><tr>{fields[tab].map((f,i)=><th key={i}>{f}</th>)}</tr></thead>
  <tbody>{found.map((r,i)=><tr key={i}>{r.map((v,k)=><td key={k}>{v}</td>)}</tr>)}</tbody></table>
  {data&&!found.length&&<p>{filter?'Aramanla eşleşen kayıt yok.':'Bu bölümde kayıt yok.'}</p>}</div>

@@ -9,8 +9,8 @@
 <link rel="canonical" href="https://www.curocx.com/CurocxNetwork/">
 <meta property="og:image" content="https://www.curocx.com/CurocxNetwork/overview.png">
 <meta property="og:title" content="CurocX Network — Bağlantılarını haritada gör">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="network.css">
-<script defer src="network.js"></script>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="network.css?v=132">
+<script defer src="network.js?v=132"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -19,17 +19,17 @@
 <symbol id="win" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M2 2h9v9H2zM13 2h9v9h-9zM2 13h9v9H2zM13 13h9v9h-9z"/></symbol>
 </svg>
 <header><div class="wrap bar">
-<a class="brand" href="/" aria-label="CurocX ana sayfa"><img src="mark.svg" alt="" width="37" height="30"><b>CurocX</b><i></i><span>Network</span></a>
+<a class="brand" href="/" aria-label="CurocX ana sayfa"><img class="word" src="brand/ember.svg" alt="CurocX" width="138" height="26"><i></i><span>Network</span></a>
 <nav><a href="#incele">Uygulama</a><a href="#kurulum">Kurulum</a><a href="#yardim">Sorular</a></nav>
 <a class="repo" href="https://github.com/curoc1/CurocX-VPN-Network">GitHub <svg><use href="#arrow"/></svg></a>
 </div></header>
 <main>
 <section class="hero wrap">
 <div class="copy">
-<div class="eyebrow"><span class="pulse"></span> WINDOWS x64 <em>/</em> v1.3.1</div>
+<div class="eyebrow"><span class="pulse"></span> WINDOWS x64 <em>/</em> v1.3.2</div>
 <h1>CurocX<br>Network</h1>
 <p>Hangi uygulama nereye bağlanıyor? Ağ trafiğini dünya üzerinde gör, gecikmeyi ölç ve VPN bağlantını kontrol et.</p>
-<div class="actions"><a class="download" href="https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.3.1.zip"><svg><use href="#win"/></svg>Windows için indir<svg><use href="#down"/></svg></a>
+<div class="actions"><a class="download" href="https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.3.2.zip"><svg><use href="#win"/></svg>Windows için indir<svg><use href="#down"/></svg></a>
 <a href="#kurulum">Nasıl kurulur? <span>↓</span></a></div>
 <small>ZIP · Yaklaşık 93 MB · Türkçe arayüz</small>
 </div>
@@ -53,7 +53,7 @@
 </div>
 </section>
 <section id="kurulum" class="wrap split">
-<div><h2>İlk çalıştırma</h2><a class="textLink" href="https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.3.1.zip">v1.3.1 paketini indir <svg><use href="#down"/></svg></a></div>
+<div><h2>İlk çalıştırma</h2><a class="textLink" href="https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.3.2.zip">v1.3.2 paketini indir <svg><use href="#down"/></svg></a></div>
 <ol>
 <li><h3>ZIP dosyasını çıkar</h3><p>İndirilenler klasöründe ZIP’e sağ tıkla ve <strong>Tümünü ayıkla</strong> seçeneğine bas. Dosyaları aynı klasörde tut.</p></li>
 <li><h3>Start-Studio.cmd dosyasını aç</h3><p>Çıkardığın klasörde bu dosyaya çift tıkla. Açılan menüde <strong>1</strong> tuşuna bas. Genel bakış tarayıcında açılır.</p></li>
@@ -67,8 +67,22 @@
 <details><summary>Hangi bilgiler cihazımdan çıkar?</summary><p>Uygulama ve soket listeleri yerelde işlenir. Genel IP sorgusu dış hizmetlere bağlanır. Harita katmanları Astra’ya haritanın merkez koordinatlarını iletebilir. API testleri seçtiğin adrese gönderilir.</p></details>
 <details><summary>Nasıl kapatırım?</summary><p>Hızlı sürümde yerel hizmeti durdurmak için açılan komut penceresini kapat veya o pencerede Ctrl+C tuşlarına bas. Yalnızca tarayıcı sekmesini kapatırsan hizmet çalışmaya devam eder.</p></details>
 </div></section>
+<section class="wrap split" id="logo">
+<div><h2>Logo renkleri</h2><p>Bir renk seç ve logoyu şeffaf arka planlı SVG olarak indir.</p></div>
+<div class="brandStudio">
+<img class="word" width="340" height="64" src="brand/ember.svg" alt="CurocX">
+<div class="colors" role="group" aria-label="Logo rengi">
+<button aria-label="Turuncu" data-color="ember" aria-pressed="true"></button>
+<button aria-label="Mavi" data-color="ice" aria-pressed="false"></button>
+<button aria-label="Mor" data-color="iris" aria-pressed="false"></button>
+<button aria-label="Turkuaz" data-color="orbit" aria-pressed="false"></button>
+<button aria-label="Yeşil" data-color="lagoon" aria-pressed="false"></button>
+<button aria-label="Beyaz" data-color="mono" aria-pressed="false"></button>
+</div>
+<a id="svgDownload" class="textLink" href="brand/ember.svg" download="CurocX-ember.svg"><span aria-live="polite">Turuncu SVG indir</span><svg><use href="#down"/></svg></a>
+</div></section>
 </main>
-<footer class="wrap"><a class="brand" href="/"><img src="mark.svg" width="30" height="24" alt="">CurocX</a>
+<footer class="wrap"><a class="brand" href="/"><img class="word" src="brand/ember.svg" width="138" height="26" alt="CurocX"></a>
 <a href="https://github.com/curoc1/CurocX-VPN-Network/issues">Sorun bildir ↗</a><a href="https://github.com/curoc1/CurocX-VPN-Network/tree/desktop">Arayüz kaynak kodu ↗</a></footer>
 <dialog aria-label="Uygulama ekranı"><button aria-label="Kapat">×</button><img alt=""></dialog>
 </body></html>

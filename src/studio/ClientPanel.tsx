@@ -43,6 +43,6 @@ export function ClientPanel({children,go,standalone}:{children:ReactNode,go:(i:n
  <div hidden={active!==2}><div className="workGrid drawer vpnPage">
  {standalone?<section className="workCard"><h2><Server/>Masaüstü araçlarını aç</h2>
  <p>Windows paketini çıkardığın klasörde <b>Tum-Araclar.cmd</b> dosyasını aç. İlk açılışta internet gerekir. Ardından VPN ve sunucu bölümüne dön.</p>
- <a href="https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.3.1.zip" target="_blank" rel="noopener noreferrer">Windows paketini indir ↗</a></section>:children}
+ <a href="https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.3.2.zip" target="_blank" rel="noopener noreferrer">Windows paketini indir ↗</a></section>:children}
  </div></div></div>
 }

@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react'
+import {useEffect,useState,useSyncExternalStore} from 'react'
 import {Palette,Monitor,ChevronDown} from 'lucide-react'
 import './Desktop.css'
 
@@ -6,17 +6,33 @@ const themes=[
  ['orbit','Yörünge','#5be6ea','#ac9bff','#112344','#070b15'],
  ['iris','Menekşe','#d1abff','#ff9fc4','#352354','#120e20'],
  ['lagoon','Lagün','#66f3c1','#88caff','#094341','#051515'],
- ['ember','Kehribar','#ffbd76','#ff91af','#492939','#1b1116'],
- ['ice','Buz','#b7deff','#73eeff','#1e384d','#0d1722'],
+ ['ember','Kehribar turuncusu','#ffbd76','#ff91af','#492939','#1b1116'],
+ ['ice','Buz mavisi','#b7deff','#73eeff','#1e384d','#0d1722'],
  ['mono','Grafit','#f9fafb','#b8c2d8','#303844','#101216']
 ]
+function subscribeTheme(notify:()=>void){
+ window.addEventListener('studio-theme-change',notify)
+ window.addEventListener('storage',notify)
+ return ()=>{window.removeEventListener('studio-theme-change',notify);window.removeEventListener('storage',notify)}
+}
+function currentTheme(){
+ return themes.find(t=>t[0]===localStorage.getItem('studio-theme'))||themes[0]
+}
+export function Wordmark(){
+ const theme=useSyncExternalStore(subscribeTheme,currentTheme)
+ return <img src={'/brand/'+theme[0]+'.svg'} alt="CurocX" width="544" height="102"/>
+}
 export function ThemePicker(){
- const [choice,choose]=useState(()=>themes.find(t=>t[0]===localStorage.getItem('studio-theme'))||themes[0])
+ const choice=useSyncExternalStore(subscribeTheme,currentTheme)
+ function choose(t:string[]){
+  localStorage.setItem('studio-theme',t[0])
+  window.dispatchEvent(new Event('studio-theme-change'))
+ }
  useEffect(()=>{
   const root=document.documentElement
   root.dataset.theme=choice[0]
   ;['--cyan','--violet','--glow','--surface'].forEach((key,i)=>root.style.setProperty(key,choice[i+2]))
-  localStorage.setItem('studio-theme',choice[0])
+
  },[choice])
  return <label className="themeControl" title={'Tema · '+choice[1]}><Palette size={17}/>
  <select aria-label="Tema" value={choice[0]} onChange={e=>choose(themes[e.target.selectedIndex])}>
@@ -43,7 +59,7 @@ export function DesktopStatus(){
  function report(){
   if(!info)return
   const safe=(s:string)=>['running','missing','stopped'].includes(s)?s:'unknown'
-  const data={version:'1.3.1',adapter:info.adapter===true,tunnel:safe(info.tunnel),controller:safe(info.controller),observer:safe(info.observer),handshakeSeconds:typeof info.handshake==='number'?info.handshake:null}
+  const data={version:'1.3.2',adapter:info.adapter===true,tunnel:safe(info.tunnel),controller:safe(info.controller),observer:safe(info.observer),handshakeSeconds:typeof info.handshake==='number'?info.handshake:null}
   const link=document.createElement('a')
   link.download='CurocX-durum.json'
   link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
