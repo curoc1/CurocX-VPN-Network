@@ -61,6 +61,17 @@ fn per_second(octets: u64, elapsed: Duration) -> u64 {
 
 #[cfg(windows)]
 fn read_interfaces() -> io::Result<Vec<Interface>> {
+    interfaces(None)
+}
+
+pub fn adapters() -> io::Result<Vec<Value>> {
+    let mut list = Vec::new();
+    interfaces(Some(&mut list))?;
+    Ok(list)
+}
+
+fn interfaces(details: Option<&mut Vec<Value>>) -> io::Result<Vec<Interface>> {
+    use serde_json::json;
     use std::{mem, ptr, slice};
     use windows_sys::Win32::NetworkManagement::{
         IpHelper::{FreeMibTable, GetIfTable2, MIB_IF_ROW2, MIB_IF_TABLE2, IF_TYPE_SOFTWARE_LOOPBACK},
@@ -106,6 +117,15 @@ fn read_interfaces() -> io::Result<Vec<Interface>> {
     // already attributed to their underlying adapter.
     const FILTER_INTERFACE: u8 = 1 << 1;
     const ENDPOINT_INTERFACE: u8 = 1 << 7;
+    if let Some(list) = details {
+        for row in rows {
+            if row.InterfaceAndOperStatusFlags._bitfield & (FILTER_INTERFACE | ENDPOINT_INTERFACE) != 0 {continue;}
+            let rate = row.ReceiveLinkSpeed;
+            list.push(json!({"name":decode_name(&row.Alias), "model":decode_name(&row.Description),
+                "up":row.OperStatus == IfOperStatusUp, "mtu":row.Mtu,
+                "speed":if rate == u64::MAX || rate == 0 {None} else {Some(rate/1_000_000)}}));
+        }
+    }
     Ok(rows.iter().filter(|row| {
         row.OperStatus == IfOperStatusUp && row.Type != IF_TYPE_SOFTWARE_LOOPBACK
             && row.InterfaceAndOperStatusFlags._bitfield & (FILTER_INTERFACE | ENDPOINT_INTERFACE) == 0

@@ -28,3 +28,14 @@ def client():
             pass
     return dict(tunnel=status,adapter=up,handshake=age,controller=service('CurocXVpnService'),
                 observer=service('CurocXFlowObserver'))
+
+
+def inventory():
+    names = ['WireGuardTunnel$'+TUNNEL, 'CurocXVpnService', 'CurocXFlowObserver', 'WireGuard', 'Wintun',
+             'OpenVPNService', 'OpenVPNServiceInteractive', 'RasMan', 'Tailscale', 'ZeroTierOneService',
+             'sevpnclient', 'ovpn-dco']
+    return dict(services=[(n, service(n)) for n in names],
+                processes=[dict(pid=p.pid, parent=p.info['ppid'], name=p.info['name'] or '?')
+                           for p in psutil.process_iter(['name','ppid'])],
+                adapters=[dict(name=n, model='', up=a.isup, mtu=a.mtu, speed=a.speed if a.speed>0 else None)
+                          for n,a in psutil.net_if_stats().items()])

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CurocX Network — Windows için ağ izleme ve VPN araçları</title>
+<meta name="description" content="Uygulamaların nereye bağlandığını 3B haritada gör. Wi-Fi kanallarını, gecikmeyi ve VPN durumunu incele. CurocX Network'ü Windows için indir.">
+<meta name="theme-color" content="#050709">
+<link rel="canonical" href="https://www.curocx.com/CurocxNetwork/">
+<meta property="og:image" content="https://www.curocx.com/CurocxNetwork/overview.png">
+<meta property="og:title" content="CurocX Network — Bağlantılarını haritada gör">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="network.css">
+<script defer src="network.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="win" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M2 2h9v9H2zM13 2h9v9h-9zM2 13h9v9H2zM13 13h9v9h-9z"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="brand" href="/" aria-label="CurocX ana sayfa"><img src="mark.svg" alt="" width="37" height="30"><b>CurocX</b><i></i><span>Network</span></a>
+<nav><a href="#incele">Uygulama</a><a href="#kurulum">Kurulum</a><a href="#yardim">Sorular</a></nav>
+<a class="repo" href="https://github.com/curoc1/CurocX-VPN-Network">GitHub <svg><use href="#arrow"/></svg></a>
+</div></header>
+<main>
+<section class="hero wrap">
+<div class="copy">
+<div class="eyebrow"><span class="pulse"></span> WINDOWS x64 <em>/</em> v1.3.1</div>
+<h1>CurocX<br>Network</h1>
+<p>Hangi uygulama nereye bağlanıyor? Ağ trafiğini dünya üzerinde gör, gecikmeyi ölç ve VPN bağlantını kontrol et.</p>
+<div class="actions"><a class="download" href="https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.3.1.zip"><svg><use href="#win"/></svg>Windows için indir<svg><use href="#down"/></svg></a>
+<a href="#kurulum">Nasıl kurulur? <span>↓</span></a></div>
+<small>ZIP · Yaklaşık 93 MB · Türkçe arayüz</small>
+</div>
+<div class="orbit" aria-hidden="true"><div class="planet"></div>
+<svg viewBox="0 0 700 700" fill="none">
+<g stroke="#cbe4ff" stroke-width=".8"><circle cx="350" cy="350" r="301" opacity=".23" stroke-dasharray="1 6"/><circle cx="350" cy="350" r="326" opacity=".11"/>
+<path id="arc" d="M100 538C-100 560 78 383 342 278S893 159 540 363" opacity=".4"/>
+<path d="M63 434h12m-6-6v12M587 147h12m-6-6v12M539 601h12m-6-6v12"/>
+</g><circle cx="100" cy="538" r="3" fill="white"/><circle cx="624" cy="206" r="3" fill="#9cfcff"/>
+</svg></div>
+</section>
+<section class="wrap preview" id="incele">
+<div class="line"><h2>Uygulamaya göz at</h2>
+<div class="switch"><button aria-pressed="true" data-view="overview">Genel bakış</button><button aria-pressed="false" data-view="tools">Araçlar</button></div></div>
+<figure><a id="zoom" href="overview.png" aria-label="Ekran görüntüsünü büyüt"><img src="overview.png" width="1600" height="1000" alt="CurocX ağ trafiği, uygulamalar ve 3B bağlantı haritası"><svg><use href="#arrow"/></svg></a>
+<figcaption>Örnek verilerle uygulama görünümü <span>Görseli büyüt ↗</span></figcaption></figure>
+<div class="notes">
+<article><h3>Trafiği takip et</h3><p>İndirme ve gönderme hızlarını izle. Açık bağlantıların hangi uygulamalara ait olduğunu gör.</p></article>
+<article><h3>Yavaşlamayı araştır</h3><p>Wi-Fi kanallarının yoğunluğunu karşılaştır. Gecikme ve paket kaybını zaman çizelgesinde incele.</p></article>
+<article><h3>VPN’i kontrol et</h3><p>CurocX tünelinin son yanıtını gör. WireGuard profilinin hangi ağları kapsadığını bağlantını değiştirmeden incele.</p></article>
+</div>
+</section>
+<section id="kurulum" class="wrap split">
+<div><h2>İlk çalıştırma</h2><a class="textLink" href="https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.3.1.zip">v1.3.1 paketini indir <svg><use href="#down"/></svg></a></div>
+<ol>
+<li><h3>ZIP dosyasını çıkar</h3><p>İndirilenler klasöründe ZIP’e sağ tıkla ve <strong>Tümünü ayıkla</strong> seçeneğine bas. Dosyaları aynı klasörde tut.</p></li>
+<li><h3>Start-Studio.cmd dosyasını aç</h3><p>Çıkardığın klasörde bu dosyaya çift tıkla. Açılan menüde <strong>1</strong> tuşuna bas. Genel bakış tarayıcında açılır.</p></li>
+<li><h3>Ağını seç</h3><p>Sol taraftan Wi-Fi veya Ethernet’i seç. Sağdaki uygulama listesi ve alttaki grafik seçtiğin bağlantıyı incelemene yardımcı olur.</p></li>
+</ol></section>
+<section class="wrap split" id="yardim"><h2>Sık sorulanlar</h2>
+<div>
+<details><summary>Python kurmam gerekiyor mu?</summary><p>Hızlı başlangıç Rust ile çalışır. Python veya Node.js kurman gerekmez. Masaüstü araçları için menüde 2’yi seçtiğinde gerekli bileşenler internetten indirilir. İndirme yarıda kalırsa 1 ile hızlı sürümü açabilirsin.</p></details>
+<details><summary>Uygulama bir VPN aboneliği içeriyor mu?</summary><p>Hayır. Kendi profilini ve CurocX tünelini inceleyebilirsin. Profil kontrolü kendiliğinden VPN bağlantısı başlatmaz.</p></details>
+<details><summary>Harita tam konumumu gösterir mi?</summary><p>IP konumları tahminidir. Haritadaki 50 km halkası ölçeği gösterir. VPN açıksa görünen çıkış noktası farklı olabilir.</p></details>
+<details><summary>Hangi bilgiler cihazımdan çıkar?</summary><p>Uygulama ve soket listeleri yerelde işlenir. Genel IP sorgusu dış hizmetlere bağlanır. Harita katmanları Astra’ya haritanın merkez koordinatlarını iletebilir. API testleri seçtiğin adrese gönderilir.</p></details>
+<details><summary>Nasıl kapatırım?</summary><p>Hızlı sürümde yerel hizmeti durdurmak için açılan komut penceresini kapat veya o pencerede Ctrl+C tuşlarına bas. Yalnızca tarayıcı sekmesini kapatırsan hizmet çalışmaya devam eder.</p></details>
+</div></section>
+</main>
+<footer class="wrap"><a class="brand" href="/"><img src="mark.svg" width="30" height="24" alt="">CurocX</a>
+<a href="https://github.com/curoc1/CurocX-VPN-Network/issues">Sorun bildir ↗</a><a href="https://github.com/curoc1/CurocX-VPN-Network/tree/desktop">Arayüz kaynak kodu ↗</a></footer>
+<dialog aria-label="Uygulama ekranı"><button aria-label="Kapat">×</button><img alt=""></dialog>
+</body></html>

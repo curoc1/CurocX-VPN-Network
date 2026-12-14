@@ -3,6 +3,8 @@ import {Monitor,FileSearch,Server,ArrowRight} from 'lucide-react'
 import {summarize} from './profileSummary'
 import {DesktopStatus} from './Desktop'
 import './ClientPanel.css'
+import {Observer} from './Observer'
+import {ProfileCompare} from './ProfileCompare'
 
 function Profile(){
  const [data,set]=useState<ReturnType<typeof summarize>|null>()
@@ -27,18 +29,20 @@ function Profile(){
 export function ClientPanel({children,go,standalone}:{children:ReactNode,go:(i:number)=>void,standalone:boolean}){
  const [active,select]=useState(0)
  return <div className="clientHub">
- <div className="clientNav">{['Bağlantım','Profil kontrolü','Sunucu kurulumu'].map((name,i)=>
+ <div className="clientNav">{['Bağlantım','Profil kontrolü','Sunucu kurulumu','Sistem izleme','Profil karşılaştır'].map((name,i)=>
  <button key={i} aria-pressed={i===active} onClick={()=>select(i)}>{name}</button>)}</div>
  <div className="workGrid drawer vpnPage">
  {active===0&&<section className="workCard"><h2><Monitor/>Bu bilgisayar</h2><DesktopStatus/></section>}
  {active===1&&<Profile/>}
- {active!==2&&<aside className="cxActions"><h3>Ne yapmak istiyorsun?</h3>
- {([['Bir profili incele',1],['Açık bağlantıları gör',9],['Gecikmeyi ölç',12],['Hız kuralı hazırla',3],['Sunucu kurulumuna git',2]] as const).filter(([,n])=>n!==active).map(([name,n])=>
- <button key={n} onClick={()=>n<3?select(n):go(n)}>{name}<ArrowRight size={16}/></button>)}</aside>}
+ {active<2&&<aside className="cxActions"><h3>Ne yapmak istiyorsun?</h3>
+ {([['İşlem ve hizmetleri izle',3],['İki profili karşılaştır',4],['Bir profili incele',1],['Açık bağlantıları gör',9],['Gecikmeyi ölç',12],['Sunucu kurulumuna git',2]] as const).filter(([,n])=>n!==active).map(([name,n])=>
+ <button key={n} onClick={()=>n<5?select(n):go(n)}>{name}<ArrowRight size={16}/></button>)}</aside>}
  </div>
+ {active===3&&<Observer/>}
+ <div hidden={active!==4}><ProfileCompare/></div>
  <div hidden={active!==2}><div className="workGrid drawer vpnPage">
  {standalone?<section className="workCard"><h2><Server/>Masaüstü araçlarını aç</h2>
  <p>Windows paketini çıkardığın klasörde <b>Tum-Araclar.cmd</b> dosyasını aç. İlk açılışta internet gerekir. Ardından VPN ve sunucu bölümüne dön.</p>
- <a href="https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.3.0.zip" target="_blank" rel="noopener noreferrer">Windows paketini indir ↗</a></section>:children}
+ <a href="https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.3.1.zip" target="_blank" rel="noopener noreferrer">Windows paketini indir ↗</a></section>:children}
  </div></div></div>
 }

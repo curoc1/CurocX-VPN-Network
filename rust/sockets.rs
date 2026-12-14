@@ -120,6 +120,10 @@ fn tcp_state(value: u32) -> &'static str {
 }
 
 fn process_names() -> HashMap<u32, String> {
+    processes().into_iter().map(|(pid, (name, _))| (pid, name)).collect()
+}
+
+pub fn processes() -> HashMap<u32, (String, u32)> {
     let mut names = HashMap::new();
     // SAFETY: this creates a snapshot of the process list and takes no pointer arguments.
     let handle = unsafe { CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0) };
@@ -143,7 +147,7 @@ fn process_names() -> HashMap<u32, String> {
             0 => "System Idle Process".to_owned(),
             _ => String::from_utf16_lossy(&entry.szExeFile[..len]),
         };
-        names.insert(entry.th32ProcessID, name);
+        names.insert(entry.th32ProcessID, (name, entry.th32ParentProcessID));
         // SAFETY: same handle and initialized output record as above.
         present = unsafe { Process32NextW(handle.as_raw_handle(), &mut entry) };
     }

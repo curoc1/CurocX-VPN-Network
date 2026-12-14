@@ -1,0 +1,53 @@
+.profileCompare { min-width: 0 }
+.profileCompare-pickers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  margin-block: 16px;
+}
+.profileCompare-pickers > div { min-width: 0; border: 1px solid var(--line); padding: 11px; border-radius: 9px }
+.profileCompare-pickers label { display: block }
+.workPage .workCard.profileCompare .profileCompare-pickers input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 6px 0 0;
+  padding: 6px;
+  border-radius: 7px;
+}
+.profileCompare input::file-selector-button {
+  border: 0;
+  border-radius: 5px;
+  color: #0a1620;
+  background: var(--cyan);
+  padding: 6px 10px;
+  margin-right: 8px;
+  cursor: pointer;
+}
+.profileCompare-pickers p { margin: 5px 0 0; font-size: 13px }
+.profileCompare-pickers p[role=alert] { color: #ffb8a8 }
+.profileCompare-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px }
+.profileCompare-table :is(th,td) { padding: 8px; border-bottom: 1px solid var(--line) }
+.profileCompare-table thead th { color: var(--dim); white-space: nowrap }
+.profileCompare-table tbody th { font-weight: 500; overflow-wrap: anywhere }
+.profileCompare-table tr[data-changed=true] { background: color-mix(in srgb,var(--cyan) 7%,transparent) }
+.profileCompare-table small { display: inline-block; margin-left: 6px; color: var(--cyan); letter-spacing: normal }
+.profileCompare-warning {
+  margin-top: 12px;
+  padding: 10px 12px;
+  color: #ffd59b;
+  background: #d29a3615;
+  border: 1px solid #d29a3655;
+  border-radius: 8px;
+}
+.profileCompare-warning ul,.profileCompare-history ul { margin: 6px 0 0; padding-left: 18px }
+.profileCompare-warning li + li { margin-top: 5px }
+.profileCompare-action { margin-top: 12px }
+.profileCompare-history { margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--line) }
+.profileCompare-history summary { cursor: pointer }
+.profileCompare-history ul { list-style: none; padding: 0; margin-bottom: 8px }
+.profileCompare-history li { margin-bottom: 6px }
+.profileCompare-history li button { width: 100%; display: flex; flex-wrap: wrap; gap: 7px; justify-content: space-between }
+@media(max-width: 390px) {
+  .profileCompare-table :is(th,td) { padding: 6px 4px }
+}

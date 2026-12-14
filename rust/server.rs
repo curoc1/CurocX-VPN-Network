@@ -74,10 +74,11 @@ impl Studio {
             return reply(&json!({"service":"Network Studio","mode":"local","engine":"rust","version":env!("CARGO_PKG_VERSION")}));
         }
         if field(req,"Sec-Fetch-Site")!=Some("same-origin") {return Err(403);}
-        if (path=="/api/sockets" || path.starts_with("/api/measure/")) && field(req,"X-Studio")!=Some("read") {
+        if (path=="/api/sockets" || path=="/api/inventory" || path.starts_with("/api/measure/")) && field(req,"X-Studio")!=Some("read") {
             return Err(403);
         }
         match path {
+            "/api/inventory"=>reply(&diagnostics::inventory().map_err(|_|503u16)?),
             "/api/client"=>reply(&diagnostics::client()),
             "/api/measure/local"|"/api/measure/astra"|"/api/measure/wifi"=>{
                 let wifi=path.ends_with("/wifi");

@@ -174,13 +174,16 @@ class Local(BaseHTTPRequestHandler):
             return self.send_error(403)
         route = self.path.split('?')[0]
         observed = None
-        if route in ('/api/sockets','/api/measure/local','/api/measure/astra','/api/measure/wifi'):
+        if route in ('/api/inventory','/api/sockets','/api/measure/local','/api/measure/astra','/api/measure/wifi'):
             if self.headers.get("Sec-Fetch-Site")!="same-origin" or self.headers.get("X-Studio")!="read":
                 return self.send_error(403)
             try:
                 from sockets_view import snapshot as sockets
                 from instruments import measure
-                if route=='/api/sockets':
+                if route=='/api/inventory':
+                    from desktop import inventory
+                    val = inventory()
+                elif route=='/api/sockets':
                     current = rust_frame
                     val = current["sockets"] if current else sockets()
                 else:

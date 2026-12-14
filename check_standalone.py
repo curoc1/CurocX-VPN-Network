@@ -20,6 +20,11 @@ def verify(exe):
             return json.loads(read('api/'+path))
         assert b'data-runtime="rust"' in read('')
         assert api('health')['engine']=='rust'
+        read('api/inventory',403,**{'X-Studio':'no'})
+        read('api/inventory',403,**{'Sec-Fetch-Site':'cross-site'})
+        inv = json.loads(read('api/inventory',**{'X-Studio':'read'}))
+        assert any(p['pid']==os.getpid() for p in inv['processes'])
+        assert len(inv['services'])==12 and inv['adapters']
         read('api/sockets',403,**{'X-Studio':'no'})
         read('api/snapshot',403,Origin='https://invalid.invalid')
         read('api/measure/local',403,**{'Sec-Fetch-Site':'cross-site'})

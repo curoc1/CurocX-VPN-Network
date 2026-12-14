@@ -43,7 +43,7 @@ export function DesktopStatus(){
  function report(){
   if(!info)return
   const safe=(s:string)=>['running','missing','stopped'].includes(s)?s:'unknown'
-  const data={version:'1.3.0',adapter:info.adapter===true,tunnel:safe(info.tunnel),controller:safe(info.controller),observer:safe(info.observer),handshakeSeconds:typeof info.handshake==='number'?info.handshake:null}
+  const data={version:'1.3.1',adapter:info.adapter===true,tunnel:safe(info.tunnel),controller:safe(info.controller),observer:safe(info.observer),handshakeSeconds:typeof info.handshake==='number'?info.handshake:null}
   const link=document.createElement('a')
   link.download='CurocX-durum.json'
   link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))

@@ -1,0 +1,14 @@
+.observer{color:#e1e9fa;font-size:14px}
+.obsTools,.obsTabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.obsTools span,.observer p{color:var(--dim);line-height:1.55}
+.obsTools span:first-child{margin-right:auto}
+.obsTools button,.obsTools input,.obsTabs button{border:1px solid var(--line);padding:10px 15px;border-radius:8px;color:inherit;background:var(--surface);font:inherit}
+.obsTools input{width:min(380px,100%)}
+.obsTabs{margin-top:22px}
+.obsTabs [aria-pressed=true],.obsTools button:hover{border-color:var(--cyan);color:var(--cyan)}
+.obsScroll{max-height:52vh;overflow:auto;margin-top:16px;border:1px solid var(--line);border-radius:10px}
+.obsScroll table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.obsScroll :is(td,th){padding:12px 18px;border-bottom:1px solid var(--line)}
+.obsScroll th{position:sticky;top:0;background:var(--surface);color:var(--cyan)}
+.obsScroll tr:hover{background:#ffffff09}
+.obsScroll p{padding:10px 18px}

@@ -1,8 +1,12 @@
 # CurocX VPN & Network
 
-[![Rust network engine](https://img.shields.io/badge/Rust-network_engine-b7410e?logo=rust)](rust/main.rs) **v1.3.0 · Windows x64 · Turkish interface**
+[![Rust network engine](https://img.shields.io/badge/Rust-network_engine-b7410e?logo=rust)](rust/main.rs) **v1.3.1 · Windows x64 · Turkish interface**
 
-[Download Windows v1.3.0 with Rust](https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.3.0.zip) · [Windows v1.0.0](https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.0.0.zip) · [Original source release](https://github.com/curoc1/CurocX-VPN-Network/releases/tag/v1.0.0)
+[Download Windows v1.3.1 with Rust](https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.3.1.zip) · [Windows v1.0.0](https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.0.0.zip) · [Original source release](https://github.com/curoc1/CurocX-VPN-Network/releases/tag/v1.0.0)
+
+[Product page](https://curocx.com/CurocxNetwork) · [Feature coverage and limitations](https://github.com/curoc1/CurocX-VPN-Network/blob/desktop/docs/coverage.md)
+
+Version 1.3.1 adds a local process and parent view, TCP/UDP counts, selected Windows service and network adapter diagnostics, and side-by-side WireGuard field summaries. Open **VPN ve sunucu → Sistem izleme** or **Profil karşılaştır**. The comparison history holds up to eight summaries in memory.
 
 ## Windows 1.3
 
