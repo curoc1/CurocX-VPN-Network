@@ -1,0 +1,52 @@
+import {chromium} from '@playwright/test'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({channel:'msedge',headless:true})
+try{
+ const p=await browser.newPage({viewport:{width:1376,height:840},reducedMotion:'reduce'})
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ p.setDefaultTimeout(16000)
+ const base=(process.env.STUDIO_URL||'http://127.0.0.1:4390/')
+ await p.goto(base+'#araclar')
+ await p.locator('.toolGrid').waitFor()
+ const back=()=>p.locator('.backHome').click()
+ const open=i=>p.locator('.toolGrid button').nth(i).click()
+ await p.screenshot({path:'tools.local.png'})
+ await open(0)
+ await p.locator('.workPage tbody tr').first().waitFor()
+ console.log('socket rows',await p.locator('.workPage tbody tr').count())
+ await back()
+ await open(1)
+ const packet=Buffer.from('d4c3b2a1020004000000000000000000ffff00000100000001000000000000002a0000002a000000ffffffffffff00112233445508004500001c0000000040110000c0000201c00002020035003500080000','hex')
+ await p.locator('.packet-view input[type=file]').setInputFiles({name:'one.pcap',mimeType:'application/octet-stream',buffer:packet})
+ await p.getByLabel('Paket 1',{exact:true}).waitFor()
+ console.log('packet ok')
+ await back()
+ await open(2)
+ await p.getByText('Ağları göster').click()
+ await p.getByText('Tüm bantlar').waitFor()
+ console.log('wifi rows',await p.locator('.airRow').count())
+ await back()
+ await open(3)
+ await p.getByText('Ölçümü başlat').click()
+ await p.locator('.diagBars i').nth(1).waitFor()
+ await p.getByText('Durdur',{exact:true}).click()
+ console.log('ping',await p.locator('.diagStats strong').first().innerText())
+ await back()
+ await open(4)
+ await p.getByLabel('İstek adresi').fill(base+'api/health')
+ await p.getByRole('button',{name:'Gönder',exact:true}).click()
+ await p.locator('.api-desk__stats strong').filter({hasText:'200'}).waitFor()
+ console.log('api ok')
+ for(const w of [390,1280]){
+  await p.setViewportSize({width:w,height:820})
+  for(const hash of ['api','araclar','soketler','paketler','wifi','gecikme']){
+   await p.goto(base+'#'+hash)
+   await p.waitForTimeout(300)
+   const size=await p.evaluate(()=>document.body.scrollWidth)
+   if(size>w)console.log('overflow',hash,w,size)
+  }
+ }
+ assert.deepEqual(errors,[])
+ console.log('PASS')
+}finally{await browser.close()}

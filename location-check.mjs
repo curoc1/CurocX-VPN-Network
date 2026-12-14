@@ -1,0 +1,53 @@
+import {chromium} from '@playwright/test'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({channel:'msedge',headless:true})
+try {
+ const p=await browser.newPage({viewport:{width:1440,height:910},reducedMotion:'reduce'})
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ p.on('console',e=>{if(/shader error|VALIDATE_STATUS/i.test(e.text()))errors.push(e.text().slice(0,200))})
+ p.setDefaultTimeout(22000)
+ await p.goto((process.env.STUDIO_URL||'http://127.0.0.1:4390/'))
+ await p.locator('.originHint').filter({hasText:'Genel IP'}).waitFor()
+ await p.getByTitle('Başlangıç noktasına git').click()
+ const scale=p.getByText(/50 km yarıçap/)
+ await scale.waitFor()
+ await p.waitForTimeout(1400)
+ await p.locator('.sky canvas').screenshot({path:'scale.local.png'})
+ await p.getByTitle('Panellere dön').click()
+ await p.locator('.netlink').click()
+ await p.locator('aside .proc').first().click()
+ const card=p.locator('.countryCard')
+ await card.locator('.ccGrid button').first().waitFor()
+ if(await card.getByText('Hedef IP').count())await card.locator('.ccGrid button').first().click()
+ await card.locator('.ccLocate').click()
+ await scale.waitFor()
+ await p.getByTitle('Panellere dön').click()
+ console.log('origin and destination pass')
+ await p.getByTitle('Dünya katmanları').click()
+ await p.locator('summary').click()
+ const pos=p.locator('.orbitReadout output')
+ await pos.waitFor()
+ const a=await pos.innerText()
+ await p.waitForTimeout(2200)
+ assert.notEqual(await pos.innerText(),a)
+ await p.getByTitle('Kapat',{exact:true}).click()
+ console.log('orbit updates')
+ for(const width of [1440,390]){
+  await p.setViewportSize({width,height:840})
+  for(const [i,name] of ['uygulamalar','api','hiz-kurallari','vpn'].entries()){
+   await p.locator('nav button').nth(i+1).click()
+   await p.locator('.workPage h1').waitFor()
+   assert(p.url().endsWith('#'+name))
+   assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth))
+   assert.equal(await p.locator('aside:visible').count(),0)
+  }
+  await p.goBack()
+  await p.waitForSelector('h1:text("Hız kuralları")')
+  await p.goForward()
+  await p.waitForSelector('h1:text("VPN ve sunucu")')
+  await p.locator('.backHome').click()
+  console.log('pages pass',width)
+ }
+ assert.deepEqual(errors,[])
+} finally {await browser.close()}

@@ -1,0 +1,59 @@
+{
+  "geo": {
+    "parts": [
+      "geo.00.pack",
+      "geo.01.pack",
+      "geo.02.pack",
+      "geo.03.pack",
+      "geo.04.pack",
+      "geo.05.pack",
+      "geo.06.pack",
+      "geo.07.pack",
+      "geo.08.pack",
+      "geo.09.pack",
+      "geo.10.pack",
+      "geo.11.pack",
+      "geo.12.pack",
+      "geo.13.pack",
+      "geo.14.pack",
+      "geo.15.pack",
+      "geo.16.pack",
+      "geo.17.pack",
+      "geo.18.pack",
+      "geo.19.pack",
+      "geo.20.pack",
+      "geo.21.pack"
+    ],
+    "sha256": "a8e80b3731acda7a96bca5d8470d9c23a57a4d8bee188a320550d42ca6a44f6b"
+  },
+  "globe": {
+    "parts": [
+      "globe.00.pack",
+      "globe.01.pack",
+      "globe.02.pack",
+      "globe.03.pack",
+      "globe.04.pack",
+      "globe.05.pack",
+      "globe.06.pack",
+      "globe.07.pack",
+      "globe.08.pack",
+      "globe.09.pack",
+      "globe.10.pack",
+      "globe.11.pack",
+      "globe.12.pack",
+      "globe.13.pack",
+      "globe.14.pack"
+    ],
+    "sha256": "78cdafa25dcae888d397df537dfac035310d378c7bef27a9111c8de39a53fafd"
+  },
+  "orbit": {
+    "parts": [
+      "orbit.00.pack",
+      "orbit.01.pack",
+      "orbit.02.pack",
+      "orbit.03.pack",
+      "orbit.04.pack"
+    ],
+    "sha256": "4e8d7629a3897c6abdd41ef1647cbc3a69bc04af6975bc231d919cb2ab8e499e"
+  }
+}

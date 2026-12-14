@@ -1,0 +1,209 @@
+.mercek {
+  --mercek-surface: #0b131f;
+  --mercek-raised: #101c2b;
+  --mercek-line: #26364a;
+  --mercek-text: #e9f1fb;
+  --mercek-muted: #a4b5c9;
+  --mercek-mint: #58e4c1;
+  --mercek-periwinkle: #94a8ff;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 16px;
+  color: var(--mercek-text);
+  background: var(--mercek-surface);
+  border: 1px solid var(--mercek-line);
+  border-radius: 14px;
+  font: 400 13px/1.35 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+
+.mercek :is(h2, h3, p, dl, dd, ul) { margin: 0; }
+.mercek :is(button, input, select, span) { font: inherit; }
+.mercek span { color: inherit; }
+.mercek :is(button, input, select):focus-visible {
+  outline: 2px solid var(--mercek-periwinkle);
+  outline-offset: -2px;
+}
+
+.mercek .mercek-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.mercek .mercek-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 37px;
+  height: 37px;
+  color: var(--mercek-mint);
+  background: #102b30;
+  border: 1px solid #22424a;
+  border-radius: 10px;
+}
+
+.mercek .mercek-header h2 { color: var(--mercek-text); font-size: 19px; font-weight: 650; letter-spacing: -.025em; }
+.mercek .mercek-header p { color: var(--mercek-muted); font-size: 12px; }
+.mercek .mercek-totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+.mercek .mercek-totals > div {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px 9px;
+  background: var(--mercek-raised);
+  border: 1px solid var(--mercek-line);
+  border-radius: 8px;
+}
+
+.mercek .mercek-totals dt { color: var(--mercek-muted); font-size: 11px; }
+.mercek .mercek-totals dd { color: var(--mercek-text); font-size: 20px; font-weight: 650; line-height: 1; font-variant-numeric: tabular-nums; }
+.mercek .mercek-totals > div + div dd { color: var(--mercek-mint); }
+.mercek .mercek-tools { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 7px; }
+
+.mercek :is(.mercek-search, .mercek-sort) {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  color: var(--mercek-muted);
+  border: 1px solid var(--mercek-line);
+  border-radius: 7px;
+  background: var(--mercek-raised);
+}
+
+.mercek :is(.mercek-search, .mercek-sort):focus-within { border-color: var(--mercek-periwinkle); }
+.mercek .mercek-search { padding-inline-start: 8px; gap: 3px; }
+.mercek .mercek-search > svg { flex: 0 0 auto; }
+.mercek .mercek-search input {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  height: 34px;
+  margin: 0;
+  padding: 0 5px;
+  color: var(--mercek-text);
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: text;
+}
+.mercek .mercek-search input::placeholder { color: var(--mercek-muted); }
+.mercek .mercek-clear {
+  display: grid;
+  place-items: center;
+  flex: 0 0 25px;
+  height: 26px;
+  margin-inline-end: 3px;
+  padding: 0;
+  color: var(--mercek-muted);
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.mercek .mercek-clear:hover { color: var(--mercek-text); background: #26364a; }
+.mercek .mercek-sort svg { position: absolute; pointer-events: none; }
+.mercek .mercek-sort svg:first-child { left: 7px; }
+.mercek .mercek-sort svg:last-child { right: 7px; }
+.mercek .mercek-sort select {
+  box-sizing: border-box;
+  appearance: none;
+  width: auto;
+  min-height: 34px;
+  margin: 0;
+  padding: 0 24px;
+  font-size: 12px;
+  color: var(--mercek-text);
+  background: var(--mercek-raised);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.mercek .mercek-table { min-width: 0; overflow: hidden; border: 1px solid var(--mercek-line); border-radius: 8px; }
+.mercek .mercek-table-header {
+  display: flex;
+  justify-content: space-between;
+  background: var(--mercek-raised);
+  border-bottom: 1px solid var(--mercek-line);
+  padding: 7px 30px 7px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mercek-muted);
+}
+.mercek .mercek-rows {
+  max-height: min(250px, 42vh);
+  list-style: none;
+  padding: 3px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #3a526a transparent;
+}
+.mercek .mercek-rows > li + li { margin-top: 2px; }
+.mercek .mercek-row {
+  display: grid;
+  grid-template-columns: 7px minmax(0, 1fr) max-content 13px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 4px 7px;
+  color: var(--mercek-text);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+}
+.mercek .mercek-row:hover { background: var(--mercek-raised); }
+.mercek .mercek-row[aria-pressed='true'] { background: #1b2b4a; border-color: #495e91; }
+.mercek .mercek-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mercek .mercek-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mercek-mint); }
+.mercek .mercek-count { color: var(--mercek-mint); font-variant-numeric: tabular-nums; }
+.mercek .mercek-row > svg { color: var(--mercek-muted); }
+.mercek .mercek-row[aria-pressed='true'] > svg { color: var(--mercek-periwinkle); }
+.mercek .mercek-empty { padding: 16px 12px; color: var(--mercek-muted); }
+
+.mercek .mercek-details {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+  padding: 10px 11px 11px;
+  background: var(--mercek-raised);
+  border: 1px solid var(--mercek-line);
+  border-radius: 8px;
+}
+.mercek .mercek-detail-heading h3 { font-size: 11px; font-weight: 600; color: var(--mercek-periwinkle); }
+.mercek .mercek-detail-heading p { margin-top: 2px; font-size: 15px; font-weight: 650; overflow-wrap: anywhere; }
+.mercek .mercek-detail-stats { display: grid; gap: 4px; color: var(--mercek-muted); }
+.mercek .mercek-detail-stats > div { display: flex; justify-content: space-between; gap: 8px; }
+.mercek .mercek-detail-stats dd { color: var(--mercek-text); font-variant-numeric: tabular-nums; }
+.mercek .mercek-rule {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 35px;
+  padding: 5px 8px;
+  color: var(--mercek-mint);
+  background: #102b30;
+  border: 1px solid #2a534f;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mercek .mercek-rule:hover { background: #123b3b; border-color: #3e8074; }
+
+@media (max-width: 450px) {
+  .mercek { padding: 12px; gap: 12px; }
+  .mercek .mercek-rows { max-height: min(250px, 45vh); }
+}

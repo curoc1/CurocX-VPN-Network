@@ -1,0 +1,17 @@
+.countryCard{position:absolute;z-index:7;top:6%;left:50%;transform:translateX(-50%);width:min(340px,94%);background:#0d1626f7;border:1px solid #53617a;border-radius:14px;box-shadow:0 12px 35px #0008;padding:14px;color:#eff4ff;font-size:13px}
+.countryCard header{display:flex;align-items:center;gap:10px;font-size:15px}
+.countryCard header span{font-size:11px;color:#55edd9;background:#123339;border-radius:5px;padding:4px 6px}
+.countryCard header button:last-child{margin-left:auto}
+.countryCard p{color:#b4c3db;margin:10px 0;overflow-wrap:anywhere}
+.ccGrid{overflow:auto;max-height:min(28vh,195px);overscroll-behavior:contain}
+.ccGrid>*{display:grid;grid-template-columns:1fr 70px 34px 14px;gap:5px;text-align:right;width:100%;padding:9px 3px;border-top:1px solid #ffffff15;font-variant-numeric:tabular-nums}
+.ccGrid span:first-child{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ccGrid>div{position:sticky;top:0;background:#101b2d;color:#a6bad2;font-size:12px}
+.ccGrid button:hover{background:#1b3245}
+.ccGrid button span:nth-child(3){color:#65edde}
+.countryCard button{cursor:pointer}
+@media(min-width:1200px){.countryCard{left:calc(50% - 65px)}}
+.worldStatus{position:absolute;z-index:3;top:10px;left:50%;transform:translateX(-50%);pointer-events:none;display:flex;gap:12px;background:#070e1dd9;color:#bdcde0;white-space:nowrap;font-size:12px;border-radius:20px;padding:7px 12px}
+.worldStatus span:first-child{color:#a1e2ff}
+.worldStatus span+span{color:#ffd69e}
+@media(max-width:620px){.worldStatus{font-size:10px;gap:6px;top:2px}}

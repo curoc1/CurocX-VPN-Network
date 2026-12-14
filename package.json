@@ -1,0 +1,36 @@
+{
+  "name": "curocx-network-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build --outDir dist-global",
+    "start": "python studio.py",
+    "test": "vitest run",
+    "prebuild": "node restore-assets.cjs"
+  },
+  "dependencies": {
+    "@mapbox/vector-tile": "^2.0.4",
+    "@react-three/drei": "^10.7.0",
+    "@react-three/fiber": "^9.3.0",
+    "astronomy-engine": "^2.1.19",
+    "lucide-react": "^0.468.0",
+    "pbf": "^4.0.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "satellite.js": "^6.0.1",
+    "three": "^0.180.0",
+    "topojson-client": "^3.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/three": "^0.180.0",
+    "@types/topojson-client": "^3.1.5",
+    "@vitejs/plugin-react": "^4.5.2",
+    "typescript": "~5.9.2",
+    "vite": "^6.3.6",
+    "vitest": "^3.2.4"
+  }
+}

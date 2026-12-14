@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 544 102" fill="none" stroke="#fff" stroke-width="2.8" role="img" aria-label="CUROX">
+ <path d="M88 22A47 47 0 1 0 88 80 M82 27A39 39 0 1 0 82 75 M76 32A31 31 0 1 0 76 70"/>
+ <path d="M101 5V55a43 43 0 0 0 86 0V5 M109 5V55a35 35 0 0 0 70 0V5 M117 5V55a27 27 0 0 0 54 0V5"/>
+ <path d="M202 98V5H249A30 30 0 0 1 263 62L286 98 M210 98V13H249A22 22 0 0 1 249 57H226L250 57L276 98 M218 98V65H245L266 98 M218 21H249A14 14 0 0 1 249 49H218Z"/>
+ <circle cx="340" cy="51" r="47"/><circle cx="340" cy="51" r="39"/><circle cx="340" cy="51" r="31"/>
+ <path stroke="none" fill="#fff" d="M386 5H417L439 34L461 5H544L493 14L536 18L483 24L520 30L473 33L459 51L495 97H463L439 67L416 97H385L421 51Z"/>
+ <path stroke="#0a0c12" stroke-width="2" d="M397 9L430 51L398 93M482 93L447 51L479 9"/>
+</svg>

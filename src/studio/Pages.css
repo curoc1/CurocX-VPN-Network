@@ -1,0 +1,57 @@
+.shell.onPage{height:auto;min-height:100dvh;grid-template-rows:70px 1fr}
+.shell.onPage>main,.shell.onPage>.timeline{display:none}
+.workPage{min-width:0;background:radial-gradient(ellipse at 75% 0,color-mix(in srgb,var(--glow) 58%,transparent),transparent 68%),var(--surface);padding:clamp(22px,4vh,50px) var(--pad) 60px}
+.workInner{max-width:1480px;margin:auto}
+.backHome{display:inline-flex;align-items:center;gap:7px;color:var(--dim);font-size:13px}
+.workInner h1{font-size:clamp(27px,2.4vw,40px);margin:14px 0 28px;letter-spacing:-.04em;font-weight:600}
+.workPage .workGrid,.workPage .mercek{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(16px,2vw,30px);align-items:start;padding:0}
+.workPage .vpnPage,.workPage .mercek{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.workCard,.workPage .mercek .mercek-details,.workPage .mercek .mercek-totals{background:color-mix(in srgb,var(--surface) 70%,var(--glow));padding:clamp(18px,2.3vw,34px);border:1px solid var(--line);border-radius:18px;min-width:0}
+.workCard h2{display:flex;align-items:center;gap:12px;margin:0 0 22px;font-size:21px;letter-spacing:-.025em;font-weight:600}
+.workCard h2 svg,.workCard h2 span{color:var(--cyan)}
+.workCard h2 span{margin-left:auto;font:500 14px 'Segoe UI',sans-serif}
+.workCard h3{font-size:16px;font-weight:600}
+.workCard label{color:#c6d3e6;font-size:14px}
+.workPage .workCard :is(select,input,button:not(.action)){background:color-mix(in srgb,var(--surface) 58%,var(--glow));border-color:#b7d4ff30;color:#f0f5ff}
+.workPage .workCard :is(select,input){margin:7px 0 19px;min-height:44px}
+.workCard input[type=number]{cursor:text}
+.workCard .action{margin:12px 0 0;min-height:46px}
+.workPage .workCard pre{margin:0;max-height:58vh;overflow:auto;background:var(--surface);padding:20px;line-height:1.75;border-radius:10px;font-family:Consolas,monospace}
+.workCard .ruleRow{display:flex;gap:12px;align-items:center}
+.workPage .ruleRow button{min-width:0;overflow-wrap:anywhere}
+.workPage .ruleRow button:last-child{width:auto;color:#ffb3aa}
+.ruleRow b{margin-left:auto;color:var(--cyan);white-space:nowrap}
+.setupSteps{padding:0;list-style:none;margin:0 0 24px}
+.setupSteps li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.setupSteps span{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#ffffff0b;color:var(--dim)}
+.setupSteps [data-done=true] span{color:var(--cyan)}
+.workPage .mercek{--mercek-mint:var(--cyan);--mercek-periwinkle:var(--violet);--mercek-line:#ffffff1a;--mercek-raised:color-mix(in srgb,var(--surface) 55%,var(--glow));background:none;border:0;grid-template-rows:auto auto 1fr;font-size:15px;row-gap:16px}
+.workPage .mercek-header{display:none}
+.workPage .mercek .mercek-tools{grid-area:1/1}
+.workPage .mercek .mercek-table{grid-area:2/1/4/2;border-radius:14px;background:#ffffff03}
+.workPage .mercek .mercek-table-header{font-size:13px;padding:13px 40px 13px 16px}
+.workPage .mercek .mercek-row{min-height:46px;padding:8px 13px;gap:14px;border-radius:8px}
+.workPage .mercek .mercek-rows{max-height:58vh}
+.workPage .mercek .mercek-totals{grid-area:1/2/3/3}
+.workPage .mercek .mercek-totals>div{background:transparent;border:0;padding:0}
+.workPage .mercek .mercek-totals dd{font-size:30px;color:var(--cyan)}
+.workPage .mercek .mercek-details{grid-area:3/2;gap:20px}
+.workPage .mercek .mercek-detail-heading p{font-size:24px}
+.workPage .mercek .mercek-detail-heading h3,.workPage .mercek .mercek-totals dt{font-size:14px}
+.workPage .mercek .mercek-rule,.workPage .mercek .mercek-search input,.workPage .mercek .mercek-sort select{min-height:44px}
+.workPage .mercek .mercek-detail-stats{gap:12px}
+.workPage .mercek .mercek-detail-stats dd{flex-shrink:0}
+@media(max-width:995px){.shell.onPage{grid-template-rows:auto 1fr}}
+@media(max-width:760px){
+ .workPage .workGrid,.workPage .mercek{grid-template-columns:minmax(0,1fr)}
+ .workPage .mercek :is(.mercek-tools,.mercek-table,.mercek-totals,.mercek-details){grid-area:auto!important}
+ .workPage .mercek .mercek-rows{max-height:32vh}
+ .workPage .mercek .mercek-totals dd{font-size:22px}
+ .workPage .mercek .mercek-details{gap:12px}
+ .workInner h1{margin:10px 0 17px}
+ .workPage .workCard pre{padding:12px}
+}
+.ccLocate{color:var(--cyan);font-size:13px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:12px;width:100%}
+.orbitReadout{border-left:2px solid var(--cyan);padding:4px 12px;color:#e5edfc;font-size:13px}
+.orbitReadout output{font-variant-numeric:tabular-nums;color:var(--cyan)}
+.orbitArchive{position:absolute;top:48px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;color:#ffc570;pointer-events:none}

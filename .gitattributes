@@ -6,3 +6,4 @@
 *.glb binary
 *.webp binary
 *.png binary
+*.pack binary
