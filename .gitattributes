@@ -7,3 +7,7 @@
 *.webp binary
 *.png binary
 *.pack binary
+*.zip binary
+*.exe binary
+*.rs text eol=lf linguist-detectable=true
+Cargo.lock text eol=lf
