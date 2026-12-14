@@ -1,102 +1,44 @@
 # CurocX VPN & Network
 
-[![Rust network engine](https://img.shields.io/badge/Rust-network_engine-b7410e?logo=rust)](rust/main.rs) **v1.1.0 · Windows x64 · Turkish interface**
+**Rust standalone edition · 1.2.0 · Windows x64 · Turkish interface**
 
-[Download Windows v1.1.0 with Rust](https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.1.0.zip) · [Windows v1.0.0](https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.0.0.zip) · [Original source release](https://github.com/curoc1/CurocX-VPN-Network/releases/tag/v1.0.0)
+[Download Windows x64](https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.2.0.zip) · [Rust source](rust/) · [Dashboard source](https://github.com/curoc1/CurocX-VPN-Network/tree/1016cc961c537d60416ef71ff48d878e78b28d78/src) · [Full Python/Qt desktop edition](https://github.com/curoc1/CurocX-VPN-Network/tree/desktop)
 
-Extract the full Windows download, install Python 3.11 x64 with the py launcher, then run **Setup-Windows.cmd** once online. Use **Start-Studio.cmd** afterwards. The Windows download includes the built interface. Version 1.1 also includes the compiled Rust engine. Neither Windows download needs Node.js or a Rust compiler.
+Watch network activity in a 3D globe, see which applications own open sockets and inspect the status of local VPN services. The Windows application runs a Rust server on an ephemeral loopback port and opens the dashboard in your default browser. It requires no Python, Node.js or administrator privileges for ordinary monitoring.
 
-Which app opened a connection? Where might the remote server be? How much traffic is crossing the network adapter? CurocX brings those questions into one Windows workspace.
+![Studio dashboard with sample traffic and a 3D globe](docs/overview.png)
 
-![Network Studio overview with a 3D globe, application connections and traffic history](docs/overview.png)
+*The overview image uses sample data for privacy. It shows the original dashboard layout.*
 
-*The screenshot uses sample traffic, application names and endpoints for privacy. The running application reads Windows counters and socket tables.*
+## Start on Windows
 
-## Source layout
+1. Download the Windows package above and extract the entire folder to a writable location. Keep the assets folder next to the executable.
+2. Run **Start-Studio.cmd**. The first launch checks the data packs and extracts the offline IP index.
+3. In **Genel bakış**, select an adapter, then open **Canlı soketler** to inspect processes. Try **Araçlar → Gecikme ölçümü** for a loopback test.
+4. Close the console or press Ctrl+C in it to stop the server. Closing the browser alone leaves the local service running.
 
-This branch holds the Python/Qt desktop, the editable React/Three.js dashboard and the Rust engine. The [standalone release](https://github.com/curoc1/CurocX-VPN-Network/tree/main) runs the dashboard from a native Rust server. To reproduce its bundled frontend here, use a Git checkout, install the dependencies below, run `npm.cmd run build` then `py -3.11 build_dashboard.py`. The archive contains the compiled client and static files. The Rust executable embeds it at compile time. Run `cargo run --release --locked -- open` to test the standalone mode. For an integration test run `py -3.11 check_standalone.py target/release/curocx-network.exe`. Add `--web` when PySide6 is installed.
+The unsigned executable has SHA-256 `2add19dd09540bd354c17665bf2552066ffaf9a2ea6e6cc7dea5cbb72d181c61`. Build from source if you prefer.
 
-## Try it in three minutes after setup
+## Build and test
 
-1. Open **Genel bakış** and choose your active network adapter. Compare the upload and download graphs with the number of open TCP connections.
-2. Select an application, then **Canlı soketlere git** to inspect its local and remote endpoints. Use the protocol filter or export the filtered table as CSV.
-3. Open **Araçlar → Gecikme ölçümü** and start a loopback measurement. The chart shows response time, variation and missed replies. Loopback measures your own machine. The optional Astra target measures an external path.
-
-## Rust network engine
-
-The [Rust code](rust/) reads Windows interface counters and TCP/UDP tables, matches processes by PID and groups active connections by application and estimated location. The worker communicates with Studio through local pipes. It does not open a listening port. Python hosts the Qt modules and loopback API. React and Three.js render the dashboard.
-
-Look for **Rust · Yerel ölçüm** in the status bar. **Python · Yerel ölçüm** indicates that the compatibility sampler is active. Set `STUDIO_ENGINE=python` before launch to select it explicitly. Windows may expose additional virtual switches to the Rust sampler.
-
-### Run Rust independently
-
-From the repository root on Windows x64 with stable Rust, MSVC build tools and the Windows SDK installed, run the following commands. The CLI works without Python or Node.js. Geographic estimates require the restored ip-city dataset. Treat socket output as private.
+Use stable Rust for Windows x64, MSVC build tools and the Windows SDK. Run these commands from the root of the source tree.
 
 ```powershell
-cargo test --locked
-cargo run --locked --release -- snapshot
-cargo run --locked --release -- sockets
-```
-
-## Build the desktop app from source
-
-Install the Rust prerequisites above for native monitoring. Use 64-bit Python 3.11 with the Python launcher, Node.js 22 and a WebGL-capable graphics adapter. Extract the entire project first. Run **Setup-Windows.cmd** once to create a virtual environment, install dependencies, build the interface and launch Studio. For subsequent launches use **Start-Studio.cmd**.
-
-For a manual setup, run the following in PowerShell from the project directory.
-
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-npm.cmd ci --ignore-scripts
-npm.cmd run build
-cargo build --locked --release
-.\.venv\Scripts\python.exe studio_window.py
-```
-
-For the browser interface only, run `.venv\Scripts\python.exe studio.py` and open [localhost](http://127.0.0.1:4390/). The desktop app uses a separate loopback port and adds nine Qt modules.
-
-The build restores bundled globe models, textures and the local IP index from the checksummed volumes in `assets/`. Keep the volumes together. This step requires no download.
-
-## How it works
-
-| Component | Purpose |
-| --- | --- |
-| Rust and Windows IP Helper | Measure adapter throughput, enumerate sockets, group processes and locate destinations |
-| Python, Qt and psutil | Host desktop tools, serve the local API and provide fallback sampling |
-| React, TypeScript and Three.js | Render the dashboard, application details, traffic charts and globe |
-| Local DB-IP index | Estimate destination coordinates without uploading the socket list |
-| Satellite.js and a web worker | Compute time-dependent satellite positions from orbital elements |
-| PySide6 and Qt WebEngine | Host the web interface alongside native API, Wi-Fi, terminal, tunnel and diagnostic tools |
-
-![The six tools in the browser workspace](docs/tools.png)
-
-The browser API client supports HTTP and GraphQL within browser CORS rules. The packet viewer reads PCAP and PCAPNG headers locally, up to 32 MiB and 50,000 packets. Wi-Fi analysis depends on Windows permissions and an available wireless adapter.
-
-## What v1 measures
-
-- Adapter graphs show total throughput. Application rankings count connections and do not measure bytes per process.
-- Connection arcs join estimated locations. A VPN can change the visible exit. The 50 km circle is a scale reference. IP location errors can be larger.
-- Aircraft and ship motion uses reported speed and course for up to 20 and 40 seconds respectively. Satellite positions are SGP4 estimates. Source outages, delays and incomplete coverage are possible.
-- Speed, quota and access rules in the browser are inactive drafts. No kernel driver or live capture runtime is bundled.
-- The SSH setup flow includes WireGuard and OpenVPN provisioning for a server you administer. Confirming installation changes the remote system. The release checks cover local validation and test connections. A production VPN deployment was not verified. Other engine choices are experimental or planning options.
-
-## Privacy and data sources
-
-Studio listens on loopback. Treat socket exports, API requests, local databases, terminal history and VPN profiles as private. Native modules may save data under their own data directories. Do not expose the local service through a public proxy.
-
-The network layer queries IPWho.is or ipify for the public exit. These services see the requesting IP. Destination lookups use [DB-IP](https://db-ip.com/) locally. Globe layers request regional data using the map center from [CurocX Astra](https://test.curocx.com/) and vessel tiles from [Open Waters](https://openwaters.io/). Orbital data comes from [CelesTrak](https://celestrak.org/). Other sources include [OpenSky](https://opensky-network.org/) and [Natural Earth](https://www.naturalearthdata.com/). See the included [country data notice](public/data/countries-LICENSE-MPL-2.0.txt) and [Space Radar license](public/models/space-radar-license.txt).
-
-## Verification
-
-```powershell
-npm.cmd test
 cargo test --locked --release
-.\.venv\Scripts\python.exe -B check_engine.py
-.\.venv\Scripts\python.exe -B -m unittest discover
-.\.venv\Scripts\python.exe -B studio_window.py --verify
-.\.venv\Scripts\python.exe -B check_window.py
+cargo run --locked --release -- open
 ```
 
-The optional Edge checks use a running browser server and may write local screenshots. Start it with the browser command above, then run `node toolbox-check.mjs` and `node rules-check.mjs` in another terminal. Live data tests depend on external providers.
+The `serve` command prints the local URL without opening a browser. Use `snapshot` for JSON throughput and application statistics, or `sockets` for the process and endpoint table. Socket output is sensitive. The first server launch restores the location index used by the CLI.
 
-**Roadmap** · The next major version will focus on interface design and consistent navigation across the desktop and browser tools.
+## Components and limits
+
+- Rust implements the HTTP API, 15-minute counter history, TCP/UDP process mapping, offline IP lookup, fixed-target ICMP, Wi-Fi observations, globe data requests and read-only Windows service status. Wi-Fi data depends on Windows permissions.
+- The embedded dashboard uses React, TypeScript, Three.js and Satellite.js. The browser handles capture-file analysis, API requests and visualization. To rebuild dashboard.zip, follow the [dashboard build instructions](https://github.com/curoc1/CurocX-VPN-Network/tree/1016cc961c537d60416ef71ff48d878e78b28d78#source-layout). The [integration test](https://github.com/curoc1/CurocX-VPN-Network/blob/1016cc961c537d60416ef71ff48d878e78b28d78/check_standalone.py) exercises the built executable.
+- The Rust edition shows VPN status. SSH provisioning and nine Qt tools remain available in the [desktop download](https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.1.0.zip). Rate rules are drafts. No kernel driver or live packet capture is bundled.
+- Map positions are estimates. A 50 km circle is a scale reference. Satellite positions use orbital elements. Flight and ship coverage depends on the providers.
+
+## Privacy and sources
+
+The local service binds to 127.0.0.1. Socket lists and destination lookups stay local. Public exit lookups contact IPWho.is or ipify. Globe requests can send map center coordinates to CurocX Astra. Other data sources include Open Waters, CelesTrak, DB-IP and Natural Earth. API Studio sends requests to the destinations you choose. Do not expose the loopback server through a proxy.
+
+See the [country data notice](https://github.com/curoc1/CurocX-VPN-Network/blob/desktop/public/data/countries-LICENSE-MPL-2.0.txt) and [Space Radar license](https://github.com/curoc1/CurocX-VPN-Network/blob/desktop/public/models/space-radar-license.txt).
