@@ -1,6 +1,6 @@
 [package]
 name = "curocx-network"
-version = "1.1.0"
+version = "1.2.0"
 edition = "2021"
 publish = false
 
@@ -12,6 +12,10 @@ path = "rust/main.rs"
 serde_json = "1"
 flate2 = "1"
 windows-sys = {version = "0.61.2", features = [
- "Win32_Foundation", "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis",
+ "Win32_System_Services", "Win32_NetworkManagement_WiFi", "Win32_Foundation", "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis",
  "Win32_Networking_WinSock", "Win32_System_Diagnostics_ToolHelp"
 ]}
+reqwest = {version="0.12", default-features=false, features=["blocking","native-tls","gzip","json"]}
+sha2="0.10"
+zip={version="2",default-features=false,features=["deflate"]}
+tiny_http="0.12"

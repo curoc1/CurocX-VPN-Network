@@ -12,6 +12,10 @@ Which app opened a connection? Where might the remote server be? How much traffi
 
 *The screenshot uses sample traffic, application names and endpoints for privacy. The running application reads Windows counters and socket tables.*
 
+## Source layout
+
+This branch holds the Python/Qt desktop, the editable React/Three.js dashboard and the Rust engine. The [standalone release](https://github.com/curoc1/CurocX-VPN-Network/tree/main) runs the dashboard from a native Rust server. To reproduce its bundled frontend here, use a Git checkout, install the dependencies below, run `npm.cmd run build` then `py -3.11 build_dashboard.py`. The archive contains the compiled client and static files. The Rust executable embeds it at compile time. Run `cargo run --release --locked -- open` to test the standalone mode. For an integration test run `py -3.11 check_standalone.py target/release/curocx-network.exe`. Add `--web` when PySide6 is installed.
+
 ## Try it in three minutes after setup
 
 1. Open **Genel bakış** and choose your active network adapter. Compare the upload and download graphs with the number of open TCP connections.

@@ -78,6 +78,7 @@ function App({end}:{end:()=>void}){
   if(page){setWide(false);document.querySelector('nav .on')?.scrollIntoView({block:'nearest',inline:'nearest'})}
  },[tab,page])
  const setup=useSetup()
+ const standalone=document.documentElement.dataset.runtime==='rust'
  const [now,W]=useState(Date.now())
  useEffect(()=>{let done=false;async function poll(){try{const r=await fetch('/api/snapshot',{signal:AbortSignal.timeout(2500)});if(!r.ok)return;const s=await r.json();if(!done)H(h=>(h.at(-1)?.at??0)>=s.at?h:[...h.slice(-899),s])}catch{}}
  fetch('/api/history').then(r=>r.json()).then((rows:Sample[])=>{
@@ -367,11 +368,15 @@ function App({end}:{end:()=>void}){
  {output?<pre>{output}</pre>:<p>{busy?'İstek gönderildi.':'İstek gönderdiğinde JSON yanıtını ve yanıt süresini burada göreceksin.'}</p>}</section></div>}
  {tab===3&&<RuleDesk initial={app} apps={apps}/>}
  {tab===4&&<div className="workGrid drawer vpnPage">
- <section className="workCard"><h2><Server/>Sunucu kurulumu</h2><Setup state={setup}/></section>
+ {standalone ? <section className="workCard"><h2><Server/>VPN araçları</h2>
+ <p>Bu sürüm Windows hizmetlerini ve tünel durumunu okur. Sunucuda değişiklik yapmaz.</p>
+ <p>SSH ile WireGuard veya OpenVPN kurmak için masaüstü sürümünü kullan.</p>
+ <a href="https://github.com/curoc1/CurocX-VPN-Network/tree/windows-v1.1.0" target="_blank" rel="noopener noreferrer">Masaüstü sürümünü aç ↗</a></section> :
+ <section className="workCard"><h2><Server/>Sunucu kurulumu</h2><Setup state={setup}/></section>}
  <section className="workCard"><h2><Activity/>Bu bilgisayar</h2><DesktopStatus/>
- <h3>Kurulum adımları</h3>
+ {!standalone&&<><h3>Kurulum adımları</h3>
  <ol className="setupSteps">{['Motoru seç ve sunucunu tanımla','SSH erişimini kontrol et','Kurulumu onayla ve profili al'].map((step,i)=><li key={step} data-done={!!setup.reply?.profile||!!setup.reply?.ticket&&i<2}><span>{setup.reply?.profile||setup.reply?.ticket&&i<2?<CheckCircle2 size={17}/>:i+1}</span>{step}</li>)}</ol>
- <p>WireGuard ve OpenVPN özel sunucu tüneli kurabilir. Diğer motorlar için taslak oluşturabilirsin.</p></section></div>}
+ <p>WireGuard ve OpenVPN özel sunucu tüneli kurabilir. Diğer motorlar için taslak oluşturabilirsin.</p></>}</section></div>}
  </div></section>}
  </div>}
 createRoot(document.getElementById('root')!).render(<StudioSession>{end=><App end={end}/>}</StudioSession>)

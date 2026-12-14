@@ -1,3 +1,8 @@
+mod assets;
+mod diagnostics;
+mod feeds;
+mod server;
+mod wifi;
 mod geo;
 mod rates;
 mod sockets;
@@ -68,6 +73,8 @@ fn main() -> io::Result<()> {
     let mut rates = Rates::default();
     let mut geo = Geo::new(Path::new("ip-city"));
     match std::env::args().nth(1).as_deref() {
+        Some("serve") => return server::run(false),
+        Some("open") => return server::run(true),
         Some("pipe") => {
             // One response per request. EOF ends the worker with its parent.
             for line in io::stdin().lock().lines() {
@@ -84,7 +91,7 @@ fn main() -> io::Result<()> {
             let frame = sample(&mut rates, &mut geo)?;
             serde_json::to_writer_pretty(&mut out, &frame["snapshot"])?;
         }
-        _ => return Err(io::Error::other("Usage: curocx-network [snapshot|sockets|pipe]")),
+        _ => return Err(io::Error::other("Usage: curocx-network [snapshot|sockets|pipe|serve|open]")),
     }
     out.flush()
 }
