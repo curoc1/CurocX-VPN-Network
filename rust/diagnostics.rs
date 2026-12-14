@@ -61,11 +61,11 @@ mod platform {
         }
     }
 
-    pub(super) fn statuses(names: [&str; 3]) -> [&'static str; 3] {
+    pub(super) fn statuses<const N: usize>(names: [&str; N]) -> [&'static str; N] {
         // SAFETY: null server and database select the local active services database.
         let manager = unsafe { OpenSCManagerW(ptr::null(), ptr::null(), SC_MANAGER_CONNECT) };
         if manager.is_null() {
-            return ["unknown"; 3];
+            return ["unknown"; N];
         }
         let manager = ServiceHandle(manager);
         names.map(|name| service_status(&manager, name))
@@ -233,8 +233,8 @@ mod platform {
 mod platform {
     use super::*;
 
-    pub(super) fn statuses(_: [&str; 3]) -> [&'static str; 3] {
-        ["unknown"; 3]
+    pub(super) fn statuses<const N: usize>(_: [&str; N]) -> [&'static str; N] {
+        ["unknown"; N]
     }
 
     pub(super) fn handshake() -> Option<u64> {
@@ -244,4 +244,23 @@ mod platform {
     pub(super) fn echo(_: bool) -> io::Result<Option<f64>> {
         Err(io::Error::new(io::ErrorKind::Unsupported, "Windows ICMP is unavailable"))
     }
+}
+
+
+pub fn inventory() -> io::Result<Value> {
+    let names = [SERVICES[0], SERVICES[1], SERVICES[2], "WireGuard", "Wintun", "OpenVPNService",
+        "OpenVPNServiceInteractive", "RasMan", "Tailscale", "ZeroTierOneService", "sevpnclient", "ovpn-dco"];
+    let services: Vec<_> = names.into_iter().zip(platform::statuses(names)).collect();
+    let processes: Vec<_> = crate::sockets::processes().into_iter()
+        .map(|(pid,(name,parent))| json!({"pid":pid,"name":name,"parent":parent})).collect();
+    if processes.is_empty() {return Err(io::Error::other("Process snapshot unavailable"));}
+    Ok(json!({"services":services,"processes":processes,"adapters":crate::rates::adapters()?}))
+}
+
+#[test]
+fn inventory_includes_current_process_and_excludes_addresses() {
+    let v = inventory().unwrap();
+    assert!(v["processes"].as_array().unwrap().iter().any(|p| p["pid"] == std::process::id()));
+    assert_eq!(v["services"].as_array().unwrap().len(),12);
+    assert!(v["adapters"].as_array().unwrap().iter().all(|a| a.get("ip").is_none()));
 }
