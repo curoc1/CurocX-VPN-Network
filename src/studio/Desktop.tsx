@@ -20,7 +20,7 @@ function currentTheme(){
 }
 export function Wordmark(){
  const theme=useSyncExternalStore(subscribeTheme,currentTheme)
- return <img src={'/brand/'+theme[0]+'.svg'} alt="CurocX" width="544" height="102"/>
+ return <img src={'/brand/'+theme[0]+'.svg'} alt="CurocX" width="628" height="102"/>
 }
 export function ThemePicker(){
  const choice=useSyncExternalStore(subscribeTheme,currentTheme)

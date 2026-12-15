@@ -31,13 +31,13 @@
 
   <Button Name="Dismiss" Content="✕" Foreground="White" Background="#1E2937" Width="32" Height="32" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="14" ToolTip="Kapat"/>
   <StackPanel Margin="36,38,0,0" HorizontalAlignment="Left" Width="318">
-   <Viewbox Width="136" HorizontalAlignment="Left"><Canvas Width="544" Height="102">LOGO</Canvas></Viewbox>
+   <Viewbox Width="136" HorizontalAlignment="Left"><Canvas Width="628" Height="102">LOGO</Canvas></Viewbox>
    <TextBlock Text="Network" FontSize="43" FontWeight="SemiBold" Margin="-2,13,0,5"/>
    <TextBlock Foreground="#C5D2E2" FontSize="15" LineHeight="22" Text="Uygulamaların ağ kullanımını&#10;masaüstünden takip et."/>
    <CheckBox Name="Shortcut" Foreground="#E1E9F5" FontSize="14" VerticalContentAlignment="Center" IsChecked="True" Margin="0,26,0,0" Content=" Masaüstüne kısayol ekle"/>
   </StackPanel>
   <StackPanel Margin="36,0,36,26" VerticalAlignment="Bottom">
-   <TextBlock Name="Info" Text="Windows x64   ·   1.3.4   ·   Yalnızca bu hesap" Foreground="#AABAD1" TextWrapping="Wrap" FontSize="13" Margin="0,0,0,14"/>
+   <TextBlock Name="Info" Text="Windows x64   ·   1.3.5   ·   Yalnızca bu hesap" Foreground="#AABAD1" TextWrapping="Wrap" FontSize="13" Margin="0,0,0,14"/>
    <Button Name="Install" Content="Kur ve aç" Background="#76E5F4" Foreground="#071320" FontWeight="SemiBold" Height="48" FontSize="16" IsDefault="True"/>
    <ProgressBar Name="Progress" Height="6" Foreground="#76E5F4" Background="#1D2939" Visibility="Collapsed" IsIndeterminate="True"/>
   </StackPanel>

@@ -8,6 +8,7 @@ await t.waitFor({timeout:30000})
 for (const width of [1440,768,610,520,480,390,360,320]){
  await p.setViewportSize({width,height:820})
  await p.waitForTimeout(300)
+ if(width<=760 && !await t.isVisible()) await p.locator('.cx-menu').click()
  await t.click({timeout:4500})
  await links.first().waitFor({timeout:3000})
  const rect=await links.first().boundingBox()

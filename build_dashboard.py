@@ -8,6 +8,8 @@ paths = ["index.html", *sorted("assets/"+p.name for p in (root/"assets").glob("*
 paths.extend(p.removeprefix("public/") for p in subprocess.check_output(["git","ls-files","public/"],text=True).splitlines())
 with ZipFile("dashboard.zip","w") as archive:
     for name in paths:
+        if name == 'curox-ignition.webp':
+            continue
         body = (root/name).read_bytes()
         if name == "index.html":
             body = body.replace(b'<html lang="tr"', b'<html data-runtime="rust" lang="tr"')

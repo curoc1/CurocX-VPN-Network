@@ -46,7 +46,8 @@ def setup(root, stage, out):
     logo = '<Canvas><Canvas.RenderTransform><ScaleTransform ScaleX=".831"/></Canvas.RenderTransform>'
     logo += ''.join(f'<Path Data="{d}" Stroke="#FF7900" StrokeThickness="4"/>' for d in paths[:3])
     logo += ''.join(f'<Ellipse Canvas.Left="{340-r}" Canvas.Top="{51-r}" Width="{2*r}" Height="{2*r}" Stroke="#FF7900" StrokeThickness="4"/>' for r in [47,39,31])
-    logo += f'</Canvas><Path Data="{paths[3]}" Fill="White"/><Path Data="{paths[4]}" Stroke="White" StrokeThickness="2"/>'
+    logo += f'<Path Canvas.Left="395" Data="{paths[3]}" Stroke="#FF7900" StrokeThickness="4"/></Canvas>'
+    logo += f'<Path Canvas.Left="84" Data="{paths[4]}" Fill="White"/><Path Canvas.Left="84" Data="{paths[5]}" Stroke="White" StrokeThickness="2"/>'
     xaml = (root / "installer/Setup.xaml").read_text(encoding="utf-8").replace("LOGO", logo)
     (stage / "View.xaml").write_text(xaml, encoding="utf-8")
     payload = stage / "payload"

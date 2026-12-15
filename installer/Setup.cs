@@ -7,7 +7,7 @@ using System.Windows.Media.Imaging;
 using System.Diagnostics;
 using System.Reflection;
 using System.Threading.Tasks;
-[assembly:AssemblyVersion("1.3.4.0")]
+[assembly:AssemblyVersion("1.3.5.0")]
 [assembly:AssemblyProduct("CurocX Network")]
 [assembly:AssemblyTitle("CurocX Network Kurulumu")]
 
@@ -21,14 +21,6 @@ class Setup {
                 catch(System.ComponentModel.Win32Exception){} catch(InvalidOperationException){}}
         }
         return false;
-    }
-    static bool SameEngine() {
-        string engine=Path.Combine(Root,@"bin\curocx-network.exe");
-        if(!File.Exists(engine))return false;
-        using(var sha=System.Security.Cryptography.SHA256.Create())
-        using(var file=File.OpenRead(engine))
-            return BitConverter.ToString(sha.ComputeHash(file)).Replace("-","")==
-                "BB8BE2C5629CBC24D01321D58254F9209659C0AC5A68A074D25E3C6E51406A00";
     }
     static void Verify(string root) {
         using(var reader=new StreamReader(Asset("Checksums")))
@@ -61,7 +53,7 @@ class Setup {
             Verify(args[1]);
             return 0;
         }
-        using(var mutex=new System.Threading.Mutex(false,@"Local\CurocXNetworkSetup134")) {
+        using(var mutex=new System.Threading.Mutex(false,@"Local\CurocXNetworkSetup135")) {
             try {if(!mutex.WaitOne(0))return 1;} catch(System.Threading.AbandonedMutexException) {}
             var app=new Application();
             var win=(Window)XamlReader.Load(Asset("View"));
@@ -85,7 +77,7 @@ class Setup {
                 progress.Visibility=Visibility.Visible;
                 info.Text="Uygulama ve harita dosyaları hazırlanıyor…";
                 try {
-                    await Task.Run(()=>Extract(option+(SameEngine()?" /KeepEngine":"")));
+                    await Task.Run(()=>Extract(option));
                     info.Text="Dosyalar doğrulanıyor…";
                     await Task.Run(()=>Verify(Root));
                     Process.Start(new ProcessStartInfo(AppPath){WorkingDirectory=Root,UseShellExecute=false});

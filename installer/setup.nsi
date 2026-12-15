@@ -23,18 +23,7 @@ SilentInstall silent
 
 Section
   SetOutPath "$INSTDIR"
-  ${GetParameters} $0
-  ClearErrors
-  ${GetOptions} $0 "/KeepEngine" $1
-  IfErrors engine
-  IfFileExists "$INSTDIR\bin\curocx-network.exe" resources
-engine:
-  SetOutPath "$INSTDIR\bin"
-  File "payload\bin\curocx-network.exe"
-resources:
-  ClearErrors
-  SetOutPath "$INSTDIR"
-  File /r /x curocx-network.exe "payload\*"
+  File /r "payload\*"
   IfErrors failed
 
   WriteUninstaller "$INSTDIR\Uninstall.exe"

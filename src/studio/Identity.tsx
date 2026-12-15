@@ -8,33 +8,12 @@ type Session = { phase: Phase; run: number; hostReady: boolean };
 type Dock = { x: number; y: number; scale: number };
 
 const motionPreference = '(prefers-reduced-motion: reduce)';
-const filmPath = '/curox-ignition.webp';
 const frameWidth = 800;
 const frameHeight = 340;
-const filmColumns = 6;
 const filmFrames = 54;
 const assetWait = 1400;
 const maxFrameStep = 84;
 const center: Dock = { x: 0, y: 0, scale: 1 };
-
-let spriteRequest: Promise<HTMLImageElement | null> | undefined;
-function loadSprite() {
-  if (spriteRequest) return spriteRequest;
-  const image = new Image();
-  image.decoding = 'async';
-  image.src = filmPath;
-  spriteRequest = image.decode().then(() => {
-    if (image.naturalWidth < frameWidth * filmColumns || image.naturalHeight < frameHeight * Math.ceil(filmFrames / filmColumns)) {
-      spriteRequest = undefined;
-      return null;
-    }
-    return image;
-  }).catch(() => {
-    spriteRequest = undefined;
-    return null;
-  });
-  return spriteRequest;
-}
 
 function progress(time: number, from: number, to: number) {
   return Math.min(1, Math.max(0, (time - from) / (to - from)));
@@ -81,11 +60,12 @@ function Identity({
     let disposed = false;
 
     if (loading) {
-      void loadSprite().then((sheet) => {
+      const word = signature.querySelector('img');
+      void word?.decode().then(() => {
         if (disposed || !loading) return;
-        sprite = sheet;
+        sprite = word;
         loading = false;
-      });
+      }).catch(() => { loading = false; });
     }
 
     function measureDock(): Dock | null {
@@ -128,8 +108,22 @@ function Identity({
         const playhead = progress(filmTime, 0, filmDuration);
         const frame = Math.min(filmFrames - 1, Math.floor(filmFrames * playhead));
         if (frame !== paintedFrame) {
-          context.drawImage(sprite, frame % filmColumns * frameWidth, Math.floor(frame / filmColumns) * frameHeight,
-            frameWidth, frameHeight, 0, 0, frameWidth, frameHeight);
+          // Light follows the selected vector paths, including the second C.
+          const width = 720;
+          const height = width * 102 / 628;
+          const y = height * 1.01;
+          context.clearRect(0, 0, frameWidth, frameHeight);
+          context.save();
+          context.drawImage(sprite, 80, y, width, height);
+          context.globalCompositeOperation = 'source-in';
+          const x = 80 + width * playhead;
+          const beam = context.createLinearGradient(x-220, 0, x+220, 0);
+          beam.addColorStop(0, 'transparent');
+          beam.addColorStop(.5, 'white');
+          beam.addColorStop(1, 'transparent');
+          context.fillStyle = beam;
+          context.fillRect(0, 0, frameWidth, frameHeight);
+          context.restore();
           paintedFrame = frame;
         }
         const fade = ease(progress(playhead, 0, 0.12)) * (1 - ease(progress(playhead, 0.74, 1)));

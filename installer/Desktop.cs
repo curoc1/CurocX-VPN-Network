@@ -9,7 +9,7 @@ using System.Windows.Media;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.Wpf;
 using System.Runtime.InteropServices;
-[assembly:System.Reflection.AssemblyVersion("1.3.4.0")]
+[assembly:System.Reflection.AssemblyVersion("1.3.5.0")]
 [assembly:System.Reflection.AssemblyProduct("CurocX Network")]
 
 class Desktop : Window {

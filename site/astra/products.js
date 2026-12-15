@@ -43,7 +43,51 @@
     })
     link.after(nav)
   }
+  function mobile(deck) {
+    const tools = deck.querySelector('.flight-head-tools')
+    if (!tools || tools.querySelector('.cx-toggle')) return
+    const make = (name, text, label, parent) => {
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.className = 'cx-toggle cx-' + name
+      button.textContent = text
+      button.setAttribute('aria-label', label)
+      button.setAttribute('aria-expanded','false')
+      button.onclick = () => {
+        const show = deck.dataset.panel !== name
+        reset()
+        if (show) {
+          deck.dataset.panel = name
+          button.setAttribute('aria-expanded','true')
+        }
+      }
+      parent.append(button)
+    }
+    function reset(){
+      close()
+      delete deck.dataset.panel
+      deck.querySelectorAll('.cx-toggle').forEach(b=>b.setAttribute('aria-expanded','false'))
+    }
+    make('menu','Menü','Site menüsü',tools)
+    make('pilot','Uçuş','Uçuş kontrolleri',deck)
+    make('detail','Keşfet','Gezegen ayrıntıları',deck)
+    deck.addEventListener('keydown', e => {
+      if(e.key==='Escape' && deck.dataset.panel && !active) {
+        deck.querySelector('.cx-'+deck.dataset.panel)?.focus()
+        reset()
+      }
+    })
+    deck.addEventListener('pointerdown', e => {
+      if (!deck.dataset.panel || e.target.closest('.cx-toggle,.flight-head,.flight-ident,.flight-speed,.flight-boost,.nav-drive,.flight-pilot,dialog')) return
+      reset()
+    },true)
+    deck.addEventListener('click',e=>{
+      if(e.target.closest('.flight-controls,.flight-readouts,.flight-ident .earth-enter,.nav-drive,.flight-speed'))reset()
+    })
+    deck.classList.add('cx-compact')
+  }
   function refresh() {
+    document.querySelectorAll('.flight-deck').forEach(mobile)
     if(active && !active.nav.isConnected) close()
     document.querySelectorAll(selector).forEach(attach)
   }

@@ -1,5 +1,5 @@
 .studioHost { height: 100%; }
-.top .brand img { width: 136px; height: auto; aspect-ratio: 544/102; margin-right: 2px; }
+.top .brand img { width: 136px; height: auto; aspect-ratio: 628/102; margin-right: 2px; }
 .top .brand span { font-size: 17px; font-weight: 450; letter-spacing: -.4px; }
 .health .endStudio { display: flex; align-items: center; gap: 6px; border: 1px solid #ffffff24; border-radius: 8px; padding: 7px 10px; color: #ddd; }
 .endStudio:hover { background: #ffffff15; }
@@ -29,7 +29,7 @@ body:has(.identity) { overflow: hidden; }
 .identity .signature {
   position: relative;
   width: min(76vw, 690px, 112vh);
-  aspect-ratio: 544/102;
+  aspect-ratio: 628/102;
   opacity: var(--identity-mark);
   will-change: transform;
 }
@@ -42,6 +42,7 @@ body:has(.identity) { overflow: hidden; }
   top: -101%;
   opacity: 0;
   mix-blend-mode: screen;
+  filter: drop-shadow(0 0 7px var(--cyan, #bff));
   mask-image: linear-gradient(to right, transparent, #000 11% 94%, transparent), linear-gradient(transparent, #000 19% 78%, transparent);
   mask-composite: intersect;
   pointer-events: none;

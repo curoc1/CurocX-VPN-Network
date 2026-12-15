@@ -8,7 +8,7 @@ import zipfile
 
 root = pathlib.Path(__file__).resolve().parents[1]
 commit = "a1197af645014536dcbd72b9c89fa616033d198a"
-version = "1.3.4"
+version = "1.3.5"
 out = root / f"CurocX-Network-Setup-{version}-x64.exe"
 
 with tempfile.TemporaryDirectory(dir=root, suffix=".local") as tmp:
@@ -30,6 +30,12 @@ with tempfile.TemporaryDirectory(dir=root, suffix=".local") as tmp:
             files.append(file)
             dirs.update(d for d in file.parents if d.parts)
     import windows
+    import shutil
+    subprocess.run(["cargo", "build", "--release", "--locked"], cwd=root, check=True)
+    shutil.copyfile(root / "target/release/curocx-network.exe", stage / "payload/bin/curocx-network.exe")
+    shutil.copyfile(root / "dashboard.zip", stage / "payload/dashboard.zip")
+    shutil.copytree(root / "public/brand", stage / "payload/public/brand", dirs_exist_ok=True)
+    shutil.copyfile(root / "public/curox-word.svg", stage / "payload/public/curox-word.svg")
     windows.host(root, stage)
     files.extend(f.relative_to(stage / "payload") for f in (stage / "payload").iterdir()
                  if f.is_file() and f.relative_to(stage / "payload") not in files)

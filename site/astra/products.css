@@ -64,6 +64,65 @@
   .header-controls:has(.cx-products) {flex-wrap:wrap;justify-content:flex-end;gap:3px}
 }
 
-@media(max-width:345px){
-  .flight-head .flight-brand img {content:url('/curox-alpha-64.png');max-width:31px}
+
+img[src="/curox-full.png"] {content:url('/curocx-135.svg')}
+.flight-deck .cx-toggle {display:none}
+@media (max-width:760px) {
+  .flight-deck.cx-compact .flight-head {inset:10px 14px auto;gap:6px;z-index:16}
+  .cx-compact .flight-head .flight-brand img {max-width:clamp(90px,31vw,152px);width:100%!important;height:auto!important}
+  .cx-compact .flight-head .flight-brand {width:clamp(90px,31vw,152px);margin:0;padding:0}
+  .cx-compact .flight-head .flight-brand :is(i,span){display:none}
+  .cx-compact .flight-head .flight-head-tools {gap:5px}
+  .cx-compact .flight-head .flight-head-tools>button {width:36px;height:36px;min-height:36px}
+  .cx-compact .flight-head .flight-head-tools>button svg {width:17px}
+  .flight-deck.cx-compact .cx-toggle {display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    pointer-events:auto;cursor:pointer;background:#070c12d9;color:white;font:500 13px/1.2 "Segoe UI",sans-serif;
+    border-radius:22px;border:1px solid #ffffff45;padding:0 13px;min-height:39px;width:auto;backdrop-filter:blur(14px)}
+  .cx-compact .cx-toggle::after {content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+  .cx-compact .cx-toggle[aria-expanded=true]::after {transform:translateY(2px) rotate(225deg)}
+  .cx-compact .flight-head .flight-head-tools>.cx-menu {width:auto;padding:0 10px}
+  .cx-compact:not([data-panel=menu]) .flight-head-tools > :is(.portfolio-entry,.cx-products) {display:none}
+  .cx-compact[data-panel=menu] .flight-head-tools > :is(.portfolio-entry,.cx-products) {position:absolute;top:52px;background:#080e15}
+  .cx-compact[data-panel=menu] .portfolio-entry {right:104px;width:104px}
+  .cx-compact[data-panel=menu] .flight-head-tools > .cx-products {right:0;width:104px}
+  .cx-compact[data-panel=menu] .cx-products > button {width:100%}
+  .cx-compact .flight-readouts {top:65px;right:14px;max-width:calc(100% - 28px);display:flex;align-items:center;gap:6px}
+  .cx-compact .flight-readouts .flight-count {padding:8px 11px;border:1px solid #ffffff29;border-radius:20px;min-height:36px}
+  .cx-compact .flight-count span {display:none}
+  .cx-compact .flight-count strong,.cx-compact .flight-count small {font-size:12px;line-height:1}
+  .cx-compact .flight-readouts .follow-action {font-size:12px;min-height:36px;padding:0 10px}
+  .cx-compact[data-panel=menu] .flight-readouts,.cx-compact[data-panel=detail] .flight-readouts {display:none}
+  .flight-deck.cx-compact > .cx-toggle {position:absolute;bottom:calc(80px + env(safe-area-inset-bottom));right:14px;z-index:5}
+  .flight-deck.cx-compact > .cx-pilot {top:64px;bottom:auto;left:14px;right:auto}
+  .cx-compact:not([data-panel=pilot]) > :is(.flight-pilot,.nav-drive,.flight-speed,.flight-boost) {display:none}
+  .cx-compact[data-panel=pilot] > :is(.flight-ident,.cx-detail,.flight-readouts),
+  .cx-compact[data-panel=detail] > .cx-pilot {display:none}
+  .cx-compact:not([data-panel=detail]) .flight-ident:not(.tracking-craft)>:not(h1,p,dialog) {display:none!important}
+  .flight-deck.cx-compact .flight-ident:not(.tracking-craft) {left:16px;bottom:calc(80px + env(safe-area-inset-bottom));width:calc(100% - 136px);max-width:none;text-shadow:0 1px 5px #000}
+  .flight-deck.cx-compact .flight-ident h1 {font-size:clamp(24px,8vw,38px);line-height:1.1;margin:0;overflow-wrap:anywhere}
+  .flight-deck.cx-compact .flight-ident p {font-size:13px;margin:4px 0 0}
+  .flight-deck.cx-compact[data-panel=detail] .flight-ident {width:auto;right:14px;left:14px;bottom:calc(128px + env(safe-area-inset-bottom));padding:16px;
+    border:1px solid #ffffff26;background:#080e16eb;border-radius:18px;max-height:calc(100dvh - 212px);overflow:auto;pointer-events:auto}
+  .cx-compact[data-panel=detail] .flight-ident .earth-enter {font-size:13px;margin:6px 0 0;min-height:38px}
+  .flight-deck.cx-compact .flight-controls {bottom:calc(12px + env(safe-area-inset-bottom));max-width:calc(100% - 20px)}
+  .cx-compact .flight-controls button {font-size:13px;padding:0 9px;min-height:42px}
+  .cx-compact .flight-controls button svg {width:16px}
+}
+@media(max-width:360px) {
+  .cx-compact .flight-head .flight-head-tools {gap:3px}
+  .cx-compact .flight-head .flight-head-tools>button:not(.cx-menu) {width:31px}
+  .cx-compact .flight-controls button {font-size:12px;padding:0 7px}
+}
+
+@media(max-width:760px) {
+  .flight-deck.cx-compact .flight-ident:not(.tracking-craft) {transform:none;top:auto}
+  .flight-deck.cx-compact .flight-head {padding:0}
+  .flight-deck.cx-compact .flight-brand img {max-width:100%}
+  .cx-compact .flight-readouts .flight-count strong {font-variant-numeric:tabular-nums}
+}
+@media(max-width:365px) {
+  .cx-compact .flight-readouts .flight-count {padding:6px 9px}
+  .cx-compact .flight-readouts .flight-count small {font-size:0}
+  .cx-compact .flight-readouts .flight-count small::after {content:" uydu";font-size:11px}
+  .cx-compact .flight-readouts .follow-action {padding:0 7px;font-size:11px}
 }

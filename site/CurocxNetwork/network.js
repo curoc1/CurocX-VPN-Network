@@ -27,7 +27,7 @@ function toggleTheme(open){
 function applyLogo(button){
  for(const el of swatches)el.setAttribute('aria-pressed',String(el===button))
  const color=button.dataset.color
- for(const img of document.querySelectorAll('.word'))img.src='brand/'+color+'.svg'
+ for(const img of document.querySelectorAll('.word'))img.src='brand/'+color+'.svg?v=135'
  const accent=getComputedStyle(button).getPropertyValue('--swatch')
  document.documentElement.style.setProperty('--accent',accent)
  trigger.style.setProperty('--swatch',accent)
