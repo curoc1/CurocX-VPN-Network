@@ -1,8 +1,8 @@
 # CurocX VPN & Network
 
-[![Rust network engine](https://img.shields.io/badge/Rust-network_engine-b7410e?logo=rust)](rust/main.rs) **v1.3.2 · Windows x64 · Turkish interface**
+[![Rust network engine](https://img.shields.io/badge/Rust-network_engine-b7410e?logo=rust)](rust/main.rs) **v1.3.3 · Windows x64 · Turkish interface**
 
-[Download Windows v1.3.2 installer (.exe)](https://github.com/curoc1/CurocX-VPN-Network/releases/download/v1.3.2/CurocX-Network-Setup-1.3.2-x64.exe) · [Windows v1.0.0](https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.0.0.zip) · [Original source release](https://github.com/curoc1/CurocX-VPN-Network/releases/tag/v1.0.0)
+[Download Windows v1.3.3 installer (.exe)](https://github.com/curoc1/CurocX-VPN-Network/releases/download/v1.3.3/CurocX-Network-Setup-1.3.3-x64.exe) · [Windows v1.0.0](https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.0.0.zip) · [Original source release](https://github.com/curoc1/CurocX-VPN-Network/releases/tag/v1.0.0)
 
 [Product page](https://curocx.com/CurocxNetwork) · [Feature coverage and limitations](https://github.com/curoc1/CurocX-VPN-Network/blob/desktop/docs/coverage.md)
 
@@ -10,7 +10,7 @@ Version 1.3.2 includes six theme-aware vector wordmarks. [Choose a theme on the 
 
 ## Windows 1.3
 
-Run **CurocX-Network-Setup-1.3.2-x64.exe** and choose **Kur**. The installer places the Rust dashboard, map data and supporting files in your Windows user profile. Use the **CurocX Network** desktop shortcut to start. For the optional Qt tools, open **CurocX Tüm Araçlar** in the Start menu. The first launch of those tools downloads additional packages. The installer is unsigned. [Release details and SHA-256](https://github.com/curoc1/CurocX-VPN-Network/releases/tag/v1.3.2).
+Run **CurocX-Network-Setup-1.3.3-x64.exe** and choose **Kur ve aç** (or **Güncelle ve aç** for an upgrade). The window uses .NET Framework 4.8 and Microsoft Edge WebView2 Runtime. The installer places the Rust dashboard, map data and supporting files in your Windows user profile. Use the **CurocX Network** desktop shortcut to start. For the optional Qt tools, open **CurocX Tüm Araçlar** in the Start menu. The first launch of those tools downloads additional packages. The installer is unsigned. [Release details and SHA-256](https://github.com/curoc1/CurocX-VPN-Network/releases/tag/v1.3.3).
 
 **VPN ve sunucu → Bağlantım** reads the CurocX tunnel and exports a status report without addresses or keys. **Profil kontrolü** summarizes WireGuard fields locally and never executes configuration commands. It does not activate a profile. Desktop search uses **Ctrl+K**.
 
@@ -114,4 +114,4 @@ The optional Edge checks use a running browser server and may write local screen
 
 ## Build the Windows installer
 
-With the Windows distribution commit available locally, run `python installer/build.py "C:\Program Files (x86)\NSIS\makensis.exe"` using Python 3.11 and NSIS 3. The build uses the pinned Windows release tree. For a test extraction without shortcuts or registry entries, run the installer with `/S /ExtractOnly /D=C:\path\to\empty-folder`. The uninstaller removes packaged files and leaves user settings, data and generated caches intact.
+With the Windows distribution commit available locally, run `python installer/build.py "C:\Program Files (x86)\NSIS\makensis.exe"` using Python 3.11, NSIS 3, .NET Framework 4.8 and Microsoft.Web.WebView2 1.0.3179.45 restored in your NuGet cache. The build uses the pinned Windows release tree. For a test extraction without shortcuts or registry entries, run the installer with `--extract "C:\path\to\new-folder"`. The uninstaller removes packaged files and leaves user settings, data and generated caches intact.

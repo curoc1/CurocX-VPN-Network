@@ -16,34 +16,27 @@ VIAddVersionKey "ProductVersion" "${VERSION}"
 VIAddVersionKey "FileVersion" "${VERSION}"
 VIAddVersionKey "FileDescription" "CurocX Network Windows Kurulumu"
 VIAddVersionKey "LegalCopyright" "CurocX"
-!define MUI_ABORTWARNING
-!define MUI_WELCOMEPAGE_TITLE "CurocX Network kurulumu"
-!define MUI_WELCOMEPAGE_TEXT "Uygulama yalnızca bu Windows hesabına kurulacak. Masaüstüne ve Başlat menüsüne kısayollar eklenecek.$\r$\n$\r$\nDevam etmeden önce açıksa CurocX Network'ü kapat."
-!insertmacro MUI_PAGE_WELCOME
-!insertmacro MUI_PAGE_INSTFILES
-!define MUI_FINISHPAGE_RUN
-!define MUI_FINISHPAGE_RUN_FUNCTION Launch
-!define MUI_FINISHPAGE_RUN_TEXT "CurocX Network'ü aç"
-!insertmacro MUI_PAGE_FINISH
+SilentInstall silent
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "Turkish"
 
-Function .onInit
-  ${IfNot} ${RunningX64}
-    MessageBox MB_OK|MB_ICONSTOP "64 bit Windows gerekiyor."
-    Abort
-  ${EndIf}
-FunctionEnd
-
-Function Launch
-  SetOutPath "$INSTDIR"
-  Exec '"$INSTDIR\bin\curocx-network.exe" open'
-FunctionEnd
-
 Section
   SetOutPath "$INSTDIR"
-  File /r "payload\*"
+  ${GetParameters} $0
+  ClearErrors
+  ${GetOptions} $0 "/KeepEngine" $1
+  IfErrors engine
+  IfFileExists "$INSTDIR\bin\curocx-network.exe" resources
+engine:
+  SetOutPath "$INSTDIR\bin"
+  File "payload\bin\curocx-network.exe"
+resources:
+  ClearErrors
+  SetOutPath "$INSTDIR"
+  File /r /x curocx-network.exe "payload\*"
+  IfErrors failed
+
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   ${GetParameters} $0
   ClearErrors
@@ -53,9 +46,17 @@ Section
 register:
   SetOutPath "$INSTDIR"
   CreateDirectory "$SMPROGRAMS\CurocX Network"
-  CreateShortcut "$SMPROGRAMS\CurocX Network\CurocX Network.lnk" "$INSTDIR\bin\curocx-network.exe" "open"
+  CreateShortcut "$SMPROGRAMS\CurocX Network\CurocX Network.lnk" "$INSTDIR\CurocX Network.exe"
   CreateShortcut "$SMPROGRAMS\CurocX Network\CurocX Tüm Araçlar.lnk" "$INSTDIR\bin\curocx-network.exe" "desktop"
-  CreateShortcut "$DESKTOP\CurocX Network.lnk" "$INSTDIR\bin\curocx-network.exe" "open"
+  ClearErrors
+  ${GetOptions} $0 "/NoDesktop" $1
+  IfErrors desktop
+  Delete "$DESKTOP\CurocX Network.lnk"
+  Goto registry
+desktop:
+  CreateShortcut "$DESKTOP\CurocX Network.lnk" "$INSTDIR\CurocX Network.exe"
+registry:
+  WriteRegStr HKCU "${KEY}" "DisplayIcon" "$INSTDIR\CurocX Network.exe"
   WriteRegStr HKCU "${KEY}" "DisplayName" "CurocX Network"
   WriteRegStr HKCU "${KEY}" "DisplayVersion" "${VERSION}"
   WriteRegStr HKCU "${KEY}" "Publisher" "CurocX"
@@ -63,6 +64,9 @@ register:
   WriteRegStr HKCU "${KEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
   WriteRegDWORD HKCU "${KEY}" "NoModify" 1
   WriteRegDWORD HKCU "${KEY}" "NoRepair" 1
+  Return
+failed:
+  SetErrorLevel 2
 SectionEnd
 
 Section "Uninstall"

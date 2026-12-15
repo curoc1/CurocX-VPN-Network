@@ -8,7 +8,7 @@ import zipfile
 
 root = pathlib.Path(__file__).resolve().parents[1]
 commit = "a1197af645014536dcbd72b9c89fa616033d198a"
-version = "1.3.2"
+version = "1.3.3"
 out = root / f"CurocX-Network-Setup-{version}-x64.exe"
 
 with tempfile.TemporaryDirectory(dir=root, suffix=".local") as tmp:
@@ -29,10 +29,14 @@ with tempfile.TemporaryDirectory(dir=root, suffix=".local") as tmp:
             z.extract(entry, stage / "payload")
             files.append(file)
             dirs.update(d for d in file.parents if d.parts)
+    import windows
+    windows.host(root, stage)
+    files.extend(f.relative_to(stage / "payload") for f in (stage / "payload").iterdir()
+                 if f.is_file() and f.relative_to(stage / "payload") not in files)
     deletes = [f'Delete "$INSTDIR\\{file}"' for file in files]
     deletes += [f'RMDir "$INSTDIR\\{d}"' for d in sorted(dirs, key=lambda d: (-len(d.parts), str(d)))]
     (stage / "remove.nsh").write_text("\n".join(deletes), encoding="utf-8-sig")
     (stage / "setup.nsi").write_text((root / "installer/setup.nsi").read_text(encoding="utf-8"), encoding="utf-8-sig")
     subprocess.run([sys.argv[1], "/V2", f"/DVERSION={version}", "setup.nsi"], cwd=stage, check=True)
-    (stage / "CurocX-Network-Setup.exe").replace(out)
+    windows.setup(root, stage, out)
 print(out.name, out.stat().st_size, hashlib.sha256(out.read_bytes()).hexdigest())
