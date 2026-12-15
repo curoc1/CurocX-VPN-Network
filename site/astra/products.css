@@ -101,7 +101,7 @@ img[src="/curox-full.png"] {content:url('/curocx-135.svg')}
   .flight-deck.cx-compact .flight-ident:not(.tracking-craft) {left:16px;bottom:calc(80px + env(safe-area-inset-bottom));width:calc(100% - 136px);max-width:none;text-shadow:0 1px 5px #000}
   .flight-deck.cx-compact .flight-ident h1 {font-size:clamp(24px,8vw,38px);line-height:1.1;margin:0;overflow-wrap:anywhere}
   .flight-deck.cx-compact .flight-ident p {font-size:13px;margin:4px 0 0}
-  .flight-deck.cx-compact[data-panel=detail] .flight-ident {width:auto;right:14px;left:14px;bottom:calc(128px + env(safe-area-inset-bottom));padding:16px;
+  .flight-deck.cx-compact[data-panel=detail] .flight-ident:not(.tracking-craft) {width:auto;right:14px;left:14px;bottom:calc(128px + env(safe-area-inset-bottom))!important;padding:16px;
     border:1px solid #ffffff26;background:#080e16eb;border-radius:18px;max-height:calc(100dvh - 212px);overflow:auto;pointer-events:auto}
   .cx-compact[data-panel=detail] .flight-ident .earth-enter {font-size:13px;margin:6px 0 0;min-height:38px}
   .flight-deck.cx-compact .flight-controls {bottom:calc(12px + env(safe-area-inset-bottom));max-width:calc(100% - 20px)}
@@ -115,7 +115,7 @@ img[src="/curox-full.png"] {content:url('/curocx-135.svg')}
 }
 
 @media(max-width:760px) {
-  .flight-deck.cx-compact .flight-ident:not(.tracking-craft) {transform:none;top:auto}
+  .flight-deck.cx-compact .flight-ident:not(.tracking-craft) {transform:none;top:auto;bottom:calc(80px + env(safe-area-inset-bottom))!important}
   .flight-deck.cx-compact .flight-head {padding:0}
   .flight-deck.cx-compact .flight-brand img {max-width:100%}
   .cx-compact .flight-readouts .flight-count strong {font-variant-numeric:tabular-nums}

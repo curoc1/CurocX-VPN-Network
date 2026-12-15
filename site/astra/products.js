@@ -87,6 +87,11 @@
     deck.classList.add('cx-compact')
   }
   function refresh() {
+    document.querySelectorAll('img[src="/curox-full.png"]').forEach(img=>{
+      img.src='/curocx-135.svg'
+      img.width=628
+      img.height=102
+    })
     document.querySelectorAll('.flight-deck').forEach(mobile)
     if(active && !active.nav.isConnected) close()
     document.querySelectorAll(selector).forEach(attach)

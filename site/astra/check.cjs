@@ -12,7 +12,11 @@ for (const width of [1440,768,610,520,480,390,360,320]){
  await t.click({timeout:4500})
  await links.first().waitFor({timeout:3000})
  const rect=await links.first().boundingBox()
- const end=await p.locator(".flight-head-tools").first().boundingBox();assert(end.x+end.width<=width,"tools overflow "+width);const gap=await p.evaluate(()=>document.querySelector('.portfolio-entry').getBoundingClientRect().left-document.querySelector('.flight-brand').getBoundingClientRect().right)
+ const end=await p.locator(".flight-head-tools").first().boundingBox();assert(end.x+end.width<=width,"tools overflow "+width);const gap=await p.evaluate(()=>{
+   const brand=document.querySelector('.flight-brand').getBoundingClientRect()
+   const link=document.querySelector('.portfolio-entry').getBoundingClientRect()
+   return Math.max(link.left-brand.right,link.top-brand.bottom)
+ })
  console.log(width,rect.x,rect.width,gap)
 
  assert(rect.x>=0&&rect.x+rect.width<=width&&gap>=0)
