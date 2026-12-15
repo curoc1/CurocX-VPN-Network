@@ -18,21 +18,33 @@ zoom.onclick = event => {
 dialog.onclick = event => {if(event.target.tagName!=='IMG') dialog.close()}
 
 const swatches=document.querySelectorAll('[data-color]')
-const download=document.querySelector('#svgDownload')
+const trigger=document.querySelector('#theme')
+const options=document.querySelector('#themeOptions')
+function toggleTheme(open){
+ options.hidden=!open
+ trigger.setAttribute('aria-expanded',String(open))
+}
 function applyLogo(button){
- for(const el of swatches) el.setAttribute('aria-pressed',String(el===button))
+ for(const el of swatches)el.setAttribute('aria-pressed',String(el===button))
  const color=button.dataset.color
- const url='brand/'+color+'.svg'
- for(const img of document.querySelectorAll('.word')) img.src=url
- download.href=url
- download.download='CurocX-'+color+'.svg'
- download.querySelector('span').textContent=button.getAttribute('aria-label')+' SVG indir'
+ for(const img of document.querySelectorAll('.word'))img.src='brand/'+color+'.svg'
+ const accent=getComputedStyle(button).getPropertyValue('--swatch')
+ document.documentElement.style.setProperty('--accent',accent)
+ trigger.style.setProperty('--swatch',accent)
+ trigger.setAttribute('title','Tema · '+button.textContent)
 }
-for(const button of swatches) button.onclick=()=>{
+trigger.onclick=()=>toggleTheme(options.hidden)
+document.addEventListener('click',e=>{if(!e.target.closest('#logo'))toggleTheme(false)})
+document.addEventListener('focusin',e=>{if(!e.target.closest('#logo'))toggleTheme(false)})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!options.hidden){toggleTheme(false);trigger.focus()}
+})
+for(const button of swatches)button.onclick=()=>{
  applyLogo(button)
- try {localStorage.setItem('curocx.network.logo',button.dataset.color)} catch {}
+ toggleTheme(false)
+ trigger.focus()
+ try{localStorage.setItem('curocx.network.logo',button.dataset.color)}catch{}
 }
-try {
- const selected=Array.from(swatches).find(b=>b.dataset.color===localStorage.getItem('curocx.network.logo'))
- if(selected)applyLogo(selected)
-} catch {}
+let saved
+try{saved=localStorage.getItem('curocx.network.logo')}catch{}
+applyLogo(Array.from(swatches).find(b=>b.dataset.color===saved)||swatches[0])

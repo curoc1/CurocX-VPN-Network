@@ -29,3 +29,4 @@ public/data/active-gp.json
 /target/
 /bin/
 *.local.zip
+/CurocX-Network-Setup-*.exe

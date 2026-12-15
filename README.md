@@ -2,15 +2,15 @@
 
 [![Rust network engine](https://img.shields.io/badge/Rust-network_engine-b7410e?logo=rust)](rust/main.rs) **v1.3.2 · Windows x64 · Turkish interface**
 
-[Download Windows v1.3.2 with Rust](https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.3.2.zip) · [Windows v1.0.0](https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.0.0.zip) · [Original source release](https://github.com/curoc1/CurocX-VPN-Network/releases/tag/v1.0.0)
+[Download Windows v1.3.2 installer (.exe)](https://github.com/curoc1/CurocX-VPN-Network/releases/download/v1.3.2/CurocX-Network-Setup-1.3.2-x64.exe) · [Windows v1.0.0](https://github.com/curoc1/CurocX-VPN-Network/archive/refs/heads/windows-v1.0.0.zip) · [Original source release](https://github.com/curoc1/CurocX-VPN-Network/releases/tag/v1.0.0)
 
 [Product page](https://curocx.com/CurocxNetwork) · [Feature coverage and limitations](https://github.com/curoc1/CurocX-VPN-Network/blob/desktop/docs/coverage.md)
 
-Version 1.3.2 includes six theme-aware vector wordmarks. [Preview or download the SVGs](https://www.curocx.com/CurocxNetwork/#logo). Version 1.3.1 added a local process and parent view, TCP/UDP counts, selected Windows service and network adapter diagnostics, and side-by-side WireGuard field summaries. Open **VPN ve sunucu → Sistem izleme** or **Profil karşılaştır**. The comparison history holds up to eight summaries in memory.
+Version 1.3.2 includes six theme-aware vector wordmarks. [Choose a theme on the product page](https://www.curocx.com/CurocxNetwork/). Version 1.3.1 added a local process and parent view, TCP/UDP counts, selected Windows service and network adapter diagnostics, and side-by-side WireGuard field summaries. Open **VPN ve sunucu → Sistem izleme** or **Profil karşılaştır**. The comparison history holds up to eight summaries in memory.
 
 ## Windows 1.3
 
-Extract the entire Windows ZIP into a writable folder and run **Start-Studio.cmd**. Choose **1** for the Rust dashboard without installing Python. Choose **2** for all nine desktop tools. The first desktop launch downloads uv, Python 3.11 and pinned Windows packages. Allow time for the large Qt download. Reopen with **Tum-Araclar.cmd**. Option **3** reinstalls dependencies. If downloads fail, option **1** still works.
+Run **CurocX-Network-Setup-1.3.2-x64.exe** and choose **Kur**. The installer places the Rust dashboard, map data and supporting files in your Windows user profile. Use the **CurocX Network** desktop shortcut to start. For the optional Qt tools, open **CurocX Tüm Araçlar** in the Start menu. The first launch of those tools downloads additional packages. The installer is unsigned. [Release details and SHA-256](https://github.com/curoc1/CurocX-VPN-Network/releases/tag/v1.3.2).
 
 **VPN ve sunucu → Bağlantım** reads the CurocX tunnel and exports a status report without addresses or keys. **Profil kontrolü** summarizes WireGuard fields locally and never executes configuration commands. It does not activate a profile. Desktop search uses **Ctrl+K**.
 
@@ -110,3 +110,8 @@ cargo test --locked --release
 The optional Edge checks use a running browser server and may write local screenshots. Start it with the browser command above, then run `node toolbox-check.mjs` and `node rules-check.mjs` in another terminal. Live data tests depend on external providers.
 
 **Roadmap** · The next major version will focus on interface design and consistent navigation across the desktop and browser tools.
+
+
+## Build the Windows installer
+
+With the Windows distribution commit available locally, run `python installer/build.py "C:\Program Files (x86)\NSIS\makensis.exe"` using Python 3.11 and NSIS 3. The build uses the pinned Windows release tree. For a test extraction without shortcuts or registry entries, run the installer with `/S /ExtractOnly /D=C:\path\to\empty-folder`. The uninstaller removes packaged files and leaves user settings, data and generated caches intact.
