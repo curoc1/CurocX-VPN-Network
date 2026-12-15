@@ -7,7 +7,7 @@ using System.Windows.Media.Imaging;
 using System.Diagnostics;
 using System.Reflection;
 using System.Threading.Tasks;
-[assembly:AssemblyVersion("1.3.3.0")]
+[assembly:AssemblyVersion("1.3.4.0")]
 [assembly:AssemblyProduct("CurocX Network")]
 [assembly:AssemblyTitle("CurocX Network Kurulumu")]
 
@@ -30,6 +30,19 @@ class Setup {
             return BitConverter.ToString(sha.ComputeHash(file)).Replace("-","")==
                 "BB8BE2C5629CBC24D01321D58254F9209659C0AC5A68A074D25E3C6E51406A00";
     }
+    static void Verify(string root) {
+        using(var reader=new StreamReader(Asset("Checksums")))
+        using(var sha=System.Security.Cryptography.SHA256.Create()) {
+            string entry;
+            while((entry=reader.ReadLine())!=null) {
+                using(var file=File.OpenRead(Path.Combine(root,entry.Substring(65)))) {
+                    var hash=BitConverter.ToString(sha.ComputeHash(file)).Replace("-","");
+                    if(!String.Equals(hash,entry.Substring(0,64),StringComparison.OrdinalIgnoreCase))
+                        throw new InvalidDataException();
+                }
+            }
+        }
+    }
     static void Extract(string args) {
         string file=Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString("N")+".exe");
         try {
@@ -42,12 +55,14 @@ class Setup {
         } finally {File.Delete(file);}
     }
     [STAThread] static int Main(string[] args) {
-        if(args.Length==2 && args[0]=="--extract" && !Directory.Exists(args[1])) {
+        if(args.Length>0) {
+            if(args.Length!=2 || args[0]!="--extract" || Directory.Exists(args[1]) || File.Exists(args[1]))return 2;
             Extract("/ExtractOnly /D="+Path.GetFullPath(args[1]));
+            Verify(args[1]);
             return 0;
         }
-        using(var mutex=new System.Threading.Mutex(false,@"Local\CurocXNetworkSetup133")) {
-            if(!mutex.WaitOne(0))return 1;
+        using(var mutex=new System.Threading.Mutex(false,@"Local\CurocXNetworkSetup134")) {
+            try {if(!mutex.WaitOne(0))return 1;} catch(System.Threading.AbandonedMutexException) {}
             var app=new Application();
             var win=(Window)XamlReader.Load(Asset("View"));
             var img=new BitmapImage();
@@ -71,10 +86,16 @@ class Setup {
                 info.Text="Uygulama ve harita dosyaları hazırlanıyor…";
                 try {
                     await Task.Run(()=>Extract(option+(SameEngine()?" /KeepEngine":"")));
-                    if(!File.Exists(AppPath))throw new IOException();
+                    info.Text="Dosyalar doğrulanıyor…";
+                    await Task.Run(()=>Verify(Root));
                     Process.Start(new ProcessStartInfo(AppPath){WorkingDirectory=Root,UseShellExecute=false});
                     action.IsEnabled=true;
                     win.Close();
+                } catch(InvalidDataException) {
+                    info.Text="Dosya doğrulaması başarısız. Kurucuyu yeniden indir.";
+                    progress.Visibility=Visibility.Collapsed;
+                    action.IsEnabled=close.IsEnabled=shortcut.IsEnabled=true;
+                    action.Content="Tekrar dene";
                 } catch(Exception) {
                     info.Text="Kurulum tamamlanamadı. Disk alanını kontrol et ve açık CurocX uygulamalarını kapat.";
                     progress.Visibility=Visibility.Collapsed;

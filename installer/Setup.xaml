@@ -37,7 +37,7 @@
    <CheckBox Name="Shortcut" Foreground="#E1E9F5" FontSize="14" VerticalContentAlignment="Center" IsChecked="True" Margin="0,26,0,0" Content=" Masaüstüne kısayol ekle"/>
   </StackPanel>
   <StackPanel Margin="36,0,36,26" VerticalAlignment="Bottom">
-   <TextBlock Name="Info" Text="Windows x64   ·   1.3.3   ·   Yalnızca bu hesap" Foreground="#AABAD1" TextWrapping="Wrap" FontSize="13" Margin="0,0,0,14"/>
+   <TextBlock Name="Info" Text="Windows x64   ·   1.3.4   ·   Yalnızca bu hesap" Foreground="#AABAD1" TextWrapping="Wrap" FontSize="13" Margin="0,0,0,14"/>
    <Button Name="Install" Content="Kur ve aç" Background="#76E5F4" Foreground="#071320" FontWeight="SemiBold" Height="48" FontSize="16" IsDefault="True"/>
    <ProgressBar Name="Progress" Height="6" Foreground="#76E5F4" Background="#1D2939" Visibility="Collapsed" IsIndeterminate="True"/>
   </StackPanel>

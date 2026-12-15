@@ -8,7 +8,7 @@ import zipfile
 
 root = pathlib.Path(__file__).resolve().parents[1]
 commit = "a1197af645014536dcbd72b9c89fa616033d198a"
-version = "1.3.3"
+version = "1.3.4"
 out = root / f"CurocX-Network-Setup-{version}-x64.exe"
 
 with tempfile.TemporaryDirectory(dir=root, suffix=".local") as tmp:

@@ -49,6 +49,10 @@ def setup(root, stage, out):
     logo += f'</Canvas><Path Data="{paths[3]}" Fill="White"/><Path Data="{paths[4]}" Stroke="White" StrokeThickness="2"/>'
     xaml = (root / "installer/Setup.xaml").read_text(encoding="utf-8").replace("LOGO", logo)
     (stage / "View.xaml").write_text(xaml, encoding="utf-8")
-    compile_app(root, stage, "Setup.cs", out, ["/resource:View.xaml,View",
+    payload = stage / "payload"
+    manifest = "\n".join(hashlib.sha256(f.read_bytes()).hexdigest() + " " + str(f.relative_to(payload))
+                          for f in sorted(payload.rglob("*")) if f.is_file())
+    (stage / "checksums").write_text(manifest, encoding="utf-8")
+    compile_app(root, stage, "Setup.cs", out, ["/resource:View.xaml,View", "/resource:checksums,Checksums",
         "/resource:CurocX-Network-Setup.exe,Package",
         "/resource:" + str(root / "site/CurocxNetwork/overview.png") + ",Earth"])
