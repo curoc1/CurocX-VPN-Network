@@ -1,8 +1,8 @@
 # CurocX VPN & Network
 
-**Rust standalone edition · 1.3.3 · Windows x64 · Turkish interface**
+**Rust standalone edition · 1.3.4 · Windows x64 · Turkish interface**
 
-[Download Windows x64 installer (.exe)](https://github.com/curoc1/CurocX-VPN-Network/releases/download/v1.3.3/CurocX-Network-Setup-1.3.3-x64.exe) · [Rust source](rust/) · [Dashboard source](https://github.com/curoc1/CurocX-VPN-Network/tree/desktop/src) · [Full Python/Qt desktop edition](https://github.com/curoc1/CurocX-VPN-Network/tree/desktop)
+[Download Windows x64 installer (.exe)](https://github.com/curoc1/CurocX-VPN-Network/releases/download/v1.3.4/CurocX-Network-Setup-1.3.4-x64.exe) · [Rust source](rust/) · [Dashboard source](https://github.com/curoc1/CurocX-VPN-Network/tree/desktop/src) · [Full Python/Qt desktop edition](https://github.com/curoc1/CurocX-VPN-Network/tree/desktop)
 
 Watch network activity in a 3D globe, see which applications own open sockets and inspect the status of local VPN services. The Windows application runs a Rust server on an ephemeral loopback port and renders the dashboard in its own WPF window using Microsoft Edge WebView2. It requires no Python, Node.js or administrator privileges for ordinary monitoring.
 
@@ -12,11 +12,13 @@ Watch network activity in a 3D globe, see which applications own open sockets an
 
 [Product page](https://curocx.com/CurocxNetwork) · [Feature coverage and limitations](https://github.com/curoc1/CurocX-VPN-Network/blob/desktop/docs/coverage.md)
 
+Windows 1.3.4 verifies installed files before launch, remembers the selected theme between sessions and offers **Yeniden dene** if the measurement process stops. The Windows application uses the existing Rust 1.3.2 engine.
+
 Version 1.3.2 includes six theme-aware vector wordmarks. [Choose a theme on the product page](https://www.curocx.com/CurocxNetwork/). Version 1.3.1 added a local process and parent view, TCP/UDP counts, selected Windows service and network adapter diagnostics, and side-by-side WireGuard field summaries. Open **VPN ve sunucu → Sistem izleme** or **Profil karşılaştır**. The comparison history holds up to eight summaries in memory.
 
 ## Windows 1.3
 
-Run **CurocX-Network-Setup-1.3.3-x64.exe** and choose **Kur ve aç** (or **Güncelle ve aç** for an upgrade). The window uses .NET Framework 4.8 and Microsoft Edge WebView2 Runtime. The installer places the Rust dashboard, map data and supporting files in your Windows user profile. Use the **CurocX Network** desktop shortcut to start. For the optional Qt tools, open **CurocX Tüm Araçlar** in the Start menu. The first launch of those tools downloads additional packages. The installer is unsigned. [Release details and SHA-256](https://github.com/curoc1/CurocX-VPN-Network/releases/tag/v1.3.3).
+Run **CurocX-Network-Setup-1.3.4-x64.exe** and choose **Kur ve aç** (or **Güncelle ve aç** for an upgrade). The window uses .NET Framework 4.8 and Microsoft Edge WebView2 Runtime. The installer places the Rust dashboard, map data and supporting files in your Windows user profile. Use the **CurocX Network** desktop shortcut to start. For the optional Qt tools, open **CurocX Tüm Araçlar** in the Start menu. The first launch of those tools downloads additional packages. The installer is unsigned. [Release details and SHA-256](https://github.com/curoc1/CurocX-VPN-Network/releases/tag/v1.3.4).
 
 **VPN ve sunucu → Bağlantım** reads the CurocX tunnel and exports a status report without addresses or keys. **Profil kontrolü** summarizes WireGuard fields locally and never executes configuration commands. It does not activate a profile. Desktop search uses **Ctrl+K**.
 
@@ -29,7 +31,7 @@ The dashboard adds a two-target latency history with CSV, Wi-Fi channel counts, 
 3. In **Genel bakış**, select an adapter, then open **Canlı soketler** to inspect processes. Try **Araçlar → Gecikme ölçümü** for a loopback test.
 4. Close the window to stop its Rust process.
 
-The Windows installer has SHA-256 `457b98d00c2135dfcb7e41a3e882def52c0ef754179b13148f5dbb2fac9a2a8b`. Build from source if you prefer.
+The Windows installer has SHA-256 `b04b8441b21252e5b278638cf0a6e18e51498b2fd55c37bd4ea682f5014ae47c`. Build from source if you prefer.
 
 ## Build and test
 
@@ -46,7 +48,7 @@ The `serve` command prints the local URL without opening a browser. Use `snapsho
 
 - Rust implements the HTTP API, 15-minute counter history, TCP/UDP process mapping, offline IP lookup, fixed-target ICMP, Wi-Fi observations, globe data requests and read-only Windows service status. Wi-Fi data depends on Windows permissions.
 - The embedded dashboard uses React, TypeScript, Three.js and Satellite.js. The browser handles capture-file analysis, API requests and visualization. To rebuild dashboard.zip, follow the [dashboard build instructions](https://github.com/curoc1/CurocX-VPN-Network/tree/desktop#source-layout). The [integration test](https://github.com/curoc1/CurocX-VPN-Network/blob/desktop/check_standalone.py) exercises the built executable.
-- The Rust edition shows VPN status. SSH provisioning and nine Qt tools remain available in the [desktop download](https://github.com/curoc1/CurocX-VPN-Network/releases/download/v1.3.3/CurocX-Network-Setup-1.3.3-x64.exe). Rate rules are drafts. No kernel driver or live packet capture is bundled.
+- The Rust edition shows VPN status. SSH provisioning and nine Qt tools remain available in the [desktop download](https://github.com/curoc1/CurocX-VPN-Network/releases/download/v1.3.4/CurocX-Network-Setup-1.3.4-x64.exe). Rate rules are drafts. No kernel driver or live packet capture is bundled.
 - Map positions are estimates. A 50 km circle is a scale reference. Satellite positions use orbital elements. Flight and ship coverage depends on the providers.
 
 ## Privacy and sources
